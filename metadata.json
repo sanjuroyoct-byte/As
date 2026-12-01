@@ -1,0 +1,6 @@
+{
+  "name": "MedPrep NEET-PG",
+  "description": "Mobile-first NEET-PG MCQ test platform with dual-role PIN login, bulk MCQ parser, CBT exam interface, +4/-1 scoring, and optional Firebase Realtime Database sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
