@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const ADMIN_PIN = "1234";
+  const DEFAULT_ADMIN_PIN = "1234";
   const STUDENT_PIN = "0000";
 
   const STORAGE_KEYS = {
@@ -9,7 +9,8 @@
     ATTEMPTS: "medprep_attempts_v1",
     DELETED: "medprep_deleted_v1",
     SEEDED: "medprep_seeded_w4_v1",
-    SYNC: "medprep_sync_cfg_v1"
+    SYNC: "medprep_sync_cfg_v1",
+    ADMIN_PIN: "medprep_admin_pin_v1"
   };
 
   const QUICK_SUBJECTS = [
@@ -44,6 +45,7 @@ Exp: Congo red staining produces apple-green birefringence under polarized light
     tests: [],
     attempts: [],
     deletedTestIds: [],
+    adminPin: DEFAULT_ADMIN_PIN,
     syncConfig: { url: "", autoSync: true, lastSyncedAt: 0 },
     role: null,
     screen: "login", // login | admin | admin_create | admin_preview | student | exam | breakdown
@@ -126,10 +128,14 @@ Exp: Congo red staining produces apple-green birefringence under polarized light
       const deletedRaw = localStorage.getItem(STORAGE_KEYS.DELETED);
       const syncRaw = localStorage.getItem(STORAGE_KEYS.SYNC);
       const seeded = localStorage.getItem(STORAGE_KEYS.SEEDED);
+      const savedPin = localStorage.getItem(STORAGE_KEYS.ADMIN_PIN);
 
       state.tests = testsRaw ? JSON.parse(testsRaw) : [];
       state.attempts = attemptsRaw ? JSON.parse(attemptsRaw) : [];
       state.deletedTestIds = deletedRaw ? JSON.parse(deletedRaw) : [];
+      if (savedPin && /^\d{4}$/.test(savedPin) && savedPin !== STUDENT_PIN) {
+        state.adminPin = savedPin;
+      }
       if (syncRaw) state.syncConfig = { autoSync: true, lastSyncedAt: 0, url: "", ...JSON.parse(syncRaw) };
 
       if (!seeded && window.MEDPREP_WEEK4_TEST) {
@@ -147,6 +153,7 @@ Exp: Congo red staining produces apple-green birefringence under polarized light
     localStorage.setItem(STORAGE_KEYS.ATTEMPTS, JSON.stringify(state.attempts));
     localStorage.setItem(STORAGE_KEYS.DELETED, JSON.stringify(state.deletedTestIds));
     localStorage.setItem(STORAGE_KEYS.SYNC, JSON.stringify(state.syncConfig));
+    localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, state.adminPin);
   }
 
   // ==================== FIREBASE RTDB SYNC ====================
@@ -189,6 +196,10 @@ Exp: Congo red staining produces apple-green birefringence under polarized light
       remoteAttempts.forEach((a) => attMap.set(a.id, a));
       state.attempts = Array.from(attMap.values())
         .sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+
+      if (remote.adminPin && /^\d{4}$/.test(remote.adminPin) && remote.adminPin !== STUDENT_PIN) {
+        state.adminPin = remote.adminPin;
+      }
     }
 
     state.syncConfig.lastSyncedAt = Date.now();
@@ -204,6 +215,7 @@ Exp: Congo red staining produces apple-green birefringence under polarized light
       tests: state.tests,
       attempts: state.attempts,
       deletedTestIds: state.deletedTestIds,
+      adminPin: state.adminPin,
       updatedAt: Date.now()
     };
 
@@ -502,7 +514,7 @@ Exp: Congo red staining produces apple-green birefringence under polarized light
           <div class="role-card">
             <p class="role-card-title">Admin Portal</p>
             <p class="role-card-sub">Create & review</p>
-            <span class="mono" style="font-size:12px; color:var(--primary); font-weight:700;">PIN 1234</span>
+            <span class="mono" style="font-size:12px; color:var(--primary); font-weight:700;">Private PIN</span>
           </div>
           <div class="role-card">
             <p class="role-card-title">Student Portal</p>
@@ -604,6 +616,7 @@ Exp: Congo red staining produces apple-green birefringence under polarized light
           </div>
           <div class="topbar-actions">
             ${syncPillHtml()}
+            <button class="icon-btn" data-action="open-change-pin" aria-label="Change Admin PIN" title="Change Admin PIN">🔑</button>
             <button class="icon-btn" data-action="logout" aria-label="Logout">⎋</button>
           </div>
         </div>
@@ -1254,6 +1267,29 @@ Exp: Congo red staining produces apple-green birefringence under polarized light
           </div>
         </div>
       `;
+      return;
+    }
+
+    if (state.modal === "change_pin") {
+      const err = state.modalData || "";
+      root.innerHTML = `
+        <div class="modal-backdrop" data-action="close-modal-backdrop">
+          <div class="modal-sheet stack-sm">
+            <div class="row-between">
+              <div>
+                <h2 style="font-family:var(--font-display); font-size:18px; margin:0;">Change Admin PIN</h2>
+                <div class="muted">Protect answer keys from students</div>
+              </div>
+              <button class="icon-btn" data-action="close-modal">✕</button>
+            </div>
+            <div class="field"><label>Current Admin PIN</label><input id="pin-curr" class="input" type="password" inputmode="numeric" maxlength="4" /></div>
+            <div class="field"><label>New 4-Digit Admin PIN</label><input id="pin-new" class="input" type="password" inputmode="numeric" maxlength="4" /></div>
+            <div class="field"><label>Confirm New PIN</label><input id="pin-confirm" class="input" type="password" inputmode="numeric" maxlength="4" /></div>
+            ${err ? `<div class="error-text">${esc(err)}</div>` : ""}
+            <button class="btn btn-primary btn-block" data-action="save-admin-pin">Save New PIN</button>
+          </div>
+        </div>
+      `;
     }
   }
 
@@ -1345,7 +1381,7 @@ Exp: Congo red staining produces apple-green birefringence under polarized light
       state.pinError = "";
       state.pinInput += el.getAttribute("data-digit");
       if (state.pinInput.length === 4) {
-        if (state.pinInput === ADMIN_PIN) {
+        if (state.pinInput === state.adminPin) {
           state.role = "admin";
           state.screen = "admin";
           state.pinInput = "";
@@ -1360,7 +1396,7 @@ Exp: Congo red staining produces apple-green birefringence under polarized light
             pullFromCloud().then(render).catch(() => {});
           }
         } else {
-          state.pinError = "Invalid PIN. Use 1234 for Admin or 0000 for Student.";
+          state.pinError = "Invalid PIN. Please enter your 4-digit Admin or Student PIN.";
           state.pinInput = "";
         }
       }
@@ -1394,6 +1430,46 @@ Exp: Congo red staining produces apple-green birefringence under polarized light
     }
 
     // Cloud Sync Modal
+    if (action === "open-change-pin") {
+      state.modalData = "";
+      state.modal = "change_pin";
+      renderModal();
+      return;
+    }
+
+    if (action === "save-admin-pin") {
+      const curr = (document.getElementById("pin-curr").value || "").trim();
+      const next = (document.getElementById("pin-new").value || "").trim();
+      const conf = (document.getElementById("pin-confirm").value || "").trim();
+      if (curr !== state.adminPin) {
+        state.modalData = "Current Admin PIN is incorrect.";
+        renderModal();
+        return;
+      }
+      if (!/^\d{4}$/.test(next)) {
+        state.modalData = "New PIN must be exactly 4 digits.";
+        renderModal();
+        return;
+      }
+      if (next === STUDENT_PIN) {
+        state.modalData = "Admin PIN cannot be 0000 (Student PIN).";
+        renderModal();
+        return;
+      }
+      if (next !== conf) {
+        state.modalData = "New PIN and confirmation do not match.";
+        renderModal();
+        return;
+      }
+      state.adminPin = next;
+      state.modal = null;
+      saveLocalData();
+      maybeAutoSync();
+      showToast("Admin PIN updated");
+      render();
+      return;
+    }
+
     if (action === "open-sync") {
       state.syncStatus = { busy: false, msg: "", isError: false };
       state.modal = "sync";

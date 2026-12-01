@@ -28,6 +28,15 @@ class MedPrepRepository(
     }
 
     val syncConfigFlow: Flow<SyncConfig> = prefs.syncConfigFlow
+    val adminPinFlow: Flow<String> = prefs.adminPinFlow
+
+    suspend fun updateAdminPin(newPin: String): Result<Unit> = runCatching {
+        require(newPin.length == 4 && newPin.all { it.isDigit() } && newPin != "0000") {
+            "Admin PIN must be 4 digits and cannot match Student PIN (0000)."
+        }
+        prefs.setAdminPin(newPin)
+        maybeAutoPush()
+    }
 
     suspend fun ensurePreloadedTestSeeded() {
         if (!prefs.hasSeededWeek4()) {
@@ -91,6 +100,7 @@ class MedPrepRepository(
             tests = localTests,
             attempts = localAttempts,
             deletedTestIds = deletedIds,
+            adminPin = prefs.getAdminPin(),
             updatedAt = System.currentTimeMillis()
         )
         return syncClient.pushPayload(url, payload).onSuccess {
@@ -128,6 +138,11 @@ class MedPrepRepository(
             val mergedAttempts = (localAttempts + remote.attempts.associateBy { it.id }).values.toList()
             if (mergedAttempts.isNotEmpty()) {
                 attemptDao.upsertAttempts(mergedAttempts.map { AttemptEntity.fromDomain(it) })
+            }
+
+            val remotePin = remote.adminPin
+            if (!remotePin.isNullOrBlank() && remotePin.length == 4 && remotePin.all { it.isDigit() } && remotePin != "0000") {
+                prefs.setAdminPin(remotePin)
             }
 
             prefs.setLastSyncedAt(System.currentTimeMillis())

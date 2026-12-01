@@ -178,7 +178,7 @@ fun LoginScreen(
                     role = UserRole.ADMIN,
                     title = "Admin Portal",
                     subtitle = "Create & review",
-                    pin = "1234",
+                    pinLabel = "Private PIN",
                     icon = Icons.Filled.AdminPanelSettings,
                     modifier = Modifier.weight(1f)
                 )
@@ -186,7 +186,7 @@ fun LoginScreen(
                     role = UserRole.STUDENT,
                     title = "Student Portal",
                     subtitle = "Take CBT tests",
-                    pin = "0000",
+                    pinLabel = "PIN 0000",
                     icon = Icons.Filled.School,
                     modifier = Modifier.weight(1f)
                 )
@@ -343,7 +343,7 @@ private fun RolePinCard(
     role: UserRole,
     title: String,
     subtitle: String,
-    pin: String,
+    pinLabel: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     modifier: Modifier = Modifier
 ) {
@@ -391,7 +391,7 @@ private fun RolePinCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "PIN $pin",
+                    text = pinLabel,
                     style = MaterialTheme.typography.labelSmall.copy(fontFamily = JetBrainsMono),
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold

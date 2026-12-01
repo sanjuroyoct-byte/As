@@ -105,6 +105,7 @@ fun MedPrepApp(viewModel: MedPrepViewModel = viewModel()) {
                     navController.navigate(Routes.resultBreakdown(attemptId))
                 },
                 onOpenSyncModal = { viewModel.openSyncModal() },
+                onChangeAdminPin = { curr, next, cb -> viewModel.changeAdminPin(curr, next, cb) },
                 onLogout = {
                     viewModel.logout()
                     navController.navigate(Routes.LOGIN) {

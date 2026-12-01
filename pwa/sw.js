@@ -1,4 +1,4 @@
-const CACHE_NAME = "medprep-neetpg-v1";
+const CACHE_NAME = "medprep-neetpg-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",

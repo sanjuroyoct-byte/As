@@ -47,7 +47,7 @@ data class SyncUiState(
 class MedPrepViewModel(application: Application) : AndroidViewModel(application) {
 
     companion object {
-        const val ADMIN_PIN = "1234"
+        const val DEFAULT_ADMIN_PIN = "1234"
         const val STUDENT_PIN = "0000"
     }
 
@@ -69,6 +69,9 @@ class MedPrepViewModel(application: Application) : AndroidViewModel(application)
 
     val syncConfig: StateFlow<SyncConfig> = repository.syncConfigFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SyncConfig())
+
+    val adminPin: StateFlow<String> = repository.adminPinFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DEFAULT_ADMIN_PIN)
 
     private val _currentRole = MutableStateFlow<UserRole?>(null)
     val currentRole: StateFlow<UserRole?> = _currentRole.asStateFlow()
@@ -129,7 +132,7 @@ class MedPrepViewModel(application: Application) : AndroidViewModel(application)
 
     private fun verifyPin(pin: String, onAuthenticated: (UserRole) -> Unit) {
         when (pin) {
-            ADMIN_PIN -> {
+            adminPin.value -> {
                 _currentRole.value = UserRole.ADMIN
                 _pinInput.value = ""
                 _pinError.value = null
@@ -144,9 +147,23 @@ class MedPrepViewModel(application: Application) : AndroidViewModel(application)
                 onAuthenticated(UserRole.STUDENT)
             }
             else -> {
-                _pinError.value = "Invalid PIN. Use 1234 for Admin or 0000 for Student."
+                _pinError.value = "Invalid PIN. Please enter your 4-digit Admin or Student PIN."
                 _pinInput.value = ""
             }
+        }
+    }
+
+    fun changeAdminPin(currentPin: String, newPin: String, onResult: (Result<Unit>) -> Unit) {
+        if (currentPin != adminPin.value) {
+            onResult(Result.failure(IllegalArgumentException("Current Admin PIN is incorrect.")))
+            return
+        }
+        viewModelScope.launch {
+            val result = repository.updateAdminPin(newPin)
+            if (result.isSuccess) {
+                _adminFeedback.value = "Admin PIN updated."
+            }
+            onResult(result)
         }
     }
 

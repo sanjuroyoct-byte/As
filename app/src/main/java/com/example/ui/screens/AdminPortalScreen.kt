@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Add
@@ -28,11 +29,13 @@ import androidx.compose.material.icons.filled.Assessment
 import androidx.compose.material.icons.filled.Assignment
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.outlined.Assessment
 import androidx.compose.material.icons.outlined.Assignment
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -67,6 +70,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.PreloadedData
@@ -99,10 +104,12 @@ fun AdminPortalScreen(
     onRestorePreloaded: () -> Unit,
     onOpenAttemptBreakdown: (String) -> Unit,
     onOpenSyncModal: () -> Unit,
+    onChangeAdminPin: (currentPin: String, newPin: String, onResult: (Result<Unit>) -> Unit) -> Unit,
     onLogout: () -> Unit
 ) {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     var testPendingDelete by remember { mutableStateOf<McqTest?>(null) }
+    var showChangePinDialog by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(feedbackMessage) {
@@ -141,6 +148,15 @@ fun AdminPortalScreen(
                             isConnected = syncConfig.url.isNotBlank(),
                             onClick = onOpenSyncModal
                         )
+                        IconButton(
+                            onClick = { showChangePinDialog = true },
+                            modifier = Modifier.testTag("change_admin_pin_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Key,
+                                contentDescription = "Change Admin PIN"
+                            )
+                        }
                         IconButton(
                             onClick = onLogout,
                             modifier = Modifier.testTag("admin_logout_button")
@@ -264,6 +280,88 @@ fun AdminPortalScreen(
             },
             dismissButton = {
                 TextButton(onClick = { testPendingDelete = null }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+
+    if (showChangePinDialog) {
+        var currentPin by remember { mutableStateOf("") }
+        var newPin by remember { mutableStateOf("") }
+        var confirmPin by remember { mutableStateOf("") }
+        var pinError by remember { mutableStateOf<String?>(null) }
+
+        AlertDialog(
+            onDismissRequest = { showChangePinDialog = false },
+            title = { Text("Change Admin PIN") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = "Set a private 4-digit Admin PIN so students cannot access Admin mode or answer keys.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedTextField(
+                        value = currentPin,
+                        onValueChange = { currentPin = it.filter(Char::isDigit).take(4) },
+                        label = { Text("Current Admin PIN") },
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = newPin,
+                        onValueChange = { newPin = it.filter(Char::isDigit).take(4) },
+                        label = { Text("New 4-Digit Admin PIN") },
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = confirmPin,
+                        onValueChange = { confirmPin = it.filter(Char::isDigit).take(4) },
+                        label = { Text("Confirm New PIN") },
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    if (pinError != null) {
+                        Text(
+                            text = pinError.orEmpty(),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        when {
+                            newPin.length != 4 -> pinError = "New PIN must be 4 digits."
+                            newPin == "0000" -> pinError = "Admin PIN cannot be 0000 (Student PIN)."
+                            newPin != confirmPin -> pinError = "New PIN and confirmation do not match."
+                            else -> {
+                                onChangeAdminPin(currentPin, newPin) { res ->
+                                    if (res.isSuccess) {
+                                        showChangePinDialog = false
+                                    } else {
+                                        pinError = res.exceptionOrNull()?.message ?: "Failed to update PIN."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ) {
+                    Text("Save PIN")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showChangePinDialog = false }) {
                     Text("Cancel")
                 }
             }

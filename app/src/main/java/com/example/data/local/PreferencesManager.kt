@@ -24,6 +24,7 @@ class PreferencesManager(private val context: Context) {
         val LAST_SYNCED_AT = longPreferencesKey("last_synced_at")
         val HAS_SEEDED_WEEK4 = booleanPreferencesKey("has_seeded_week4")
         val DELETED_TEST_IDS = stringSetPreferencesKey("deleted_test_ids")
+        val ADMIN_PIN = stringPreferencesKey("admin_pin")
     }
 
     val syncConfigFlow: Flow<SyncConfig> = context.dataStore.data.map { prefs ->
@@ -86,6 +87,18 @@ class PreferencesManager(private val context: Context) {
         context.dataStore.edit { prefs ->
             val current = prefs[Keys.DELETED_TEST_IDS] ?: emptySet()
             prefs[Keys.DELETED_TEST_IDS] = current - testId
+        }
+    }
+
+    val adminPinFlow: Flow<String> = context.dataStore.data.map { prefs ->
+        prefs[Keys.ADMIN_PIN] ?: "1234"
+    }
+
+    suspend fun getAdminPin(): String = adminPinFlow.first()
+
+    suspend fun setAdminPin(pin: String) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.ADMIN_PIN] = pin
         }
     }
 }

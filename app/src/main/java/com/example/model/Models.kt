@@ -58,6 +58,7 @@ data class SyncPayload(
     val tests: List<McqTest> = emptyList(),
     val attempts: List<TestAttempt> = emptyList(),
     val deletedTestIds: List<String> = emptyList(),
+    val adminPin: String? = null,
     val updatedAt: Long = 0L
 )
 
