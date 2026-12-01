@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,6 +43,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -76,9 +79,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.PreloadedData
 import com.example.model.McqTest
+import com.example.model.ResultVisibility
 import com.example.model.SyncConfig
 import com.example.model.TestAttempt
 import com.example.ui.components.MonoMetricText
+import com.example.ui.components.StudentAvatar
 import com.example.ui.components.SubjectChip
 import com.example.ui.components.SyncStatusPill
 import com.example.ui.components.formatDurationReadable
@@ -103,6 +108,7 @@ fun AdminPortalScreen(
     onDeleteTest: (String) -> Unit,
     onRestorePreloaded: () -> Unit,
     onOpenAttemptBreakdown: (String) -> Unit,
+    onUpdateAttemptVisibility: (attemptId: String, ResultVisibility) -> Unit,
     onOpenSyncModal: () -> Unit,
     onChangeAdminPin: (currentPin: String, newPin: String, onResult: (Result<Unit>) -> Unit) -> Unit,
     onLogout: () -> Unit
@@ -252,7 +258,8 @@ fun AdminPortalScreen(
                     } else {
                         AdminScorecardsList(
                             attempts = attempts,
-                            onOpenAttemptBreakdown = onOpenAttemptBreakdown
+                            onOpenAttemptBreakdown = onOpenAttemptBreakdown,
+                            onUpdateAttemptVisibility = onUpdateAttemptVisibility
                         )
                     }
                 }
@@ -553,6 +560,17 @@ private fun AdminTestCard(
                         SubjectChip(text = test.subjectTag)
                         Surface(
                             shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.tertiaryContainer
+                        ) {
+                            Text(
+                                text = test.testCategory.label,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            )
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
                             color = if (test.isAssigned) MintContainer else MaterialTheme.colorScheme.surfaceVariant
                         ) {
                             Text(
@@ -569,6 +587,19 @@ private fun AdminTestCard(
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
+                    if (test.scheduledDate.isNotBlank() || test.syllabusNotes.isNotBlank()) {
+                        val schedMeta = listOfNotNull(
+                            test.scheduledDate.takeIf { it.isNotBlank() }?.let { "Date: $it" },
+                            test.syllabusNotes.takeIf { it.isNotBlank() }
+                        ).joinToString(" • ")
+                        Text(
+                            text = schedMeta,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
 
                 Switch(
@@ -619,6 +650,15 @@ private fun AdminTestCard(
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                Text(
+                    text = when (test.resultVisibility) {
+                        ResultVisibility.HIDDEN -> "Results: Hold"
+                        ResultVisibility.MARKS_ONLY -> "Results: Marks Only"
+                        ResultVisibility.FULL_KEY -> "Results: Full Key"
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
             }
 
             Row(
@@ -659,10 +699,12 @@ private fun AdminTestCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AdminScorecardsList(
     attempts: List<TestAttempt>,
-    onOpenAttemptBreakdown: (String) -> Unit
+    onOpenAttemptBreakdown: (String) -> Unit,
+    onUpdateAttemptVisibility: (attemptId: String, ResultVisibility) -> Unit
 ) {
     LazyColumn(
         modifier = Modifier
@@ -718,6 +760,49 @@ private fun AdminScorecardsList(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
+                        if (attempt.studentName.isNotBlank() || attempt.studentSection.isNotBlank() || attempt.studentState.isNotBlank()) {
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    StudentAvatar(
+                                        name = attempt.studentName.ifBlank { "Student" },
+                                        photoBase64 = attempt.studentPhotoBase64,
+                                        size = 36.dp
+                                    )
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = attempt.studentName.ifBlank { "Unnamed Candidate" },
+                                            style = MaterialTheme.typography.titleSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        val details = listOfNotNull(
+                                            attempt.studentSection.takeIf { it.isNotBlank() }?.let { "Sec $it" },
+                                            attempt.studentState.takeIf { it.isNotBlank() },
+                                            attempt.studentRollNumber.takeIf { it.isNotBlank() }?.let { "Roll #$it" }
+                                        ).joinToString(" • ")
+                                        if (details.isNotBlank()) {
+                                            Text(
+                                                text = details,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -779,6 +864,30 @@ private fun AdminScorecardsList(
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                text = "Student Visibility:",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                listOf(
+                                    ResultVisibility.HIDDEN to "Hidden",
+                                    ResultVisibility.MARKS_ONLY to "Marks Only",
+                                    ResultVisibility.FULL_KEY to "Full Key"
+                                ).forEach { (vis, label) ->
+                                    FilterChip(
+                                        selected = attempt.resultVisibility == vis,
+                                        onClick = { onUpdateAttemptVisibility(attempt.id, vis) },
+                                        label = { Text(label) }
+                                    )
+                                }
+                            }
                         }
                     }
                 }

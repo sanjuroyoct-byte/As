@@ -605,24 +605,26 @@ button, input, textarea, select {
   z-index: 30;
   background: var(--surface);
   border-top: 1px solid var(--outline-variant);
-  padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
 }
 
 .bottom-nav-inner {
   max-width: 760px;
   margin: 0 auto;
   display: flex;
-  gap: 8px;
+  gap: 4px;
 }
 
 .nav-item {
   flex: 1;
+  min-width: 0;
   min-height: 50px;
+  padding: 4px 4px;
   border: none;
   border-radius: 14px;
   background: transparent;
   color: var(--on-surface-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   display: flex;
   flex-direction: column;
@@ -630,11 +632,20 @@ button, input, textarea, select {
   justify-content: center;
   gap: 2px;
   cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .nav-item.active {
   background: var(--primary-container);
   color: var(--on-primary-container);
+}
+
+@media (min-width: 480px) {
+  .bottom-nav { padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); }
+  .bottom-nav-inner { gap: 8px; }
+  .nav-item { font-size: 12px; padding: 4px 8px; }
 }
 
 .fab {
@@ -857,3 +868,188 @@ button, input, textarea, select {
 .row-gap { display: flex; align-items: center; gap: 8px; }
 .muted { color: var(--on-surface-muted); font-size: 13px; }
 .error-text { color: var(--crimson); font-size: 13px; font-weight: 500; }
+
+/* Profile Avatars & Candidate Identity Card */
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 1.5px solid rgba(13, 92, 99, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.avatar-sm {
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+}
+
+.avatar-lg {
+  width: 68px;
+  height: 68px;
+  font-size: 20px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.id-card {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--outline-variant);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  color: var(--on-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.id-card.incomplete {
+  border-color: rgba(13, 92, 99, 0.5);
+}
+
+.badge-tier {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+/* Schedule & Interactive Checklist */
+.countdown-banner {
+  border-radius: 22px;
+  padding: 18px;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #0D5C63 0%, #1E6091 100%);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.schedule-week {
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.schedule-week-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  color: var(--on-surface);
+  cursor: pointer;
+}
+
+.schedule-day-block {
+  padding-top: 10px;
+  border-top: 1px solid var(--outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checklist-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 5px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--on-surface);
+}
+
+.checklist-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.checklist-row.done span {
+  color: var(--on-surface-muted);
+  text-decoration: line-through;
+}
+
+/* Progress Charts & State/Cohort Rank Grid */
+.chart-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-variant);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.progress-fill.good {
+  background: var(--mint);
+}
+
+.rank-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.rank-box {
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.rank-box.cohort {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.rank-box.state {
+  background: var(--mint-container);
+  color: var(--on-mint-container);
+}
+
+.chip-category {
+  background: var(--amber-container);
+  color: var(--on-amber-container);
+}
+

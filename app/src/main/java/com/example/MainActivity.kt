@@ -33,11 +33,12 @@ object Routes {
     const val ADMIN_PREVIEW_TEST = "admin_preview_test/{testId}"
     const val STUDENT_PORTAL = "student_portal"
     const val STUDENT_EXAM = "student_exam"
-    const val RESULT_BREAKDOWN = "result_breakdown/{attemptId}"
+    const val RESULT_BREAKDOWN = "result_breakdown/{attemptId}?focusWrong={focusWrong}"
 
     fun editTest(testId: String) = "admin_edit_test/$testId"
     fun previewTest(testId: String) = "admin_preview_test/$testId"
-    fun resultBreakdown(attemptId: String) = "result_breakdown/$attemptId"
+    fun resultBreakdown(attemptId: String, focusWrong: Boolean = false) =
+        "result_breakdown/$attemptId?focusWrong=$focusWrong"
 }
 
 class MainActivity : ComponentActivity() {
@@ -64,6 +65,10 @@ fun MedPrepApp(viewModel: MedPrepViewModel = viewModel()) {
     val pinError by viewModel.pinError.collectAsStateWithLifecycle()
     val activeExam by viewModel.activeExam.collectAsStateWithLifecycle()
     val adminFeedback by viewModel.adminFeedback.collectAsStateWithLifecycle()
+    val currentRole by viewModel.currentRole.collectAsStateWithLifecycle()
+    val studentProfile by viewModel.studentProfile.collectAsStateWithLifecycle()
+    val studySchedule by viewModel.studySchedule.collectAsStateWithLifecycle()
+    val completedChecklistKeys by viewModel.completedChecklistKeys.collectAsStateWithLifecycle()
 
     NavHost(
         navController = navController,
@@ -104,6 +109,9 @@ fun MedPrepApp(viewModel: MedPrepViewModel = viewModel()) {
                 onOpenAttemptBreakdown = { attemptId ->
                     navController.navigate(Routes.resultBreakdown(attemptId))
                 },
+                onUpdateAttemptVisibility = { attemptId, visibility ->
+                    viewModel.updateAttemptVisibility(attemptId, visibility)
+                },
                 onOpenSyncModal = { viewModel.openSyncModal() },
                 onChangeAdminPin = { curr, next, cb -> viewModel.changeAdminPin(curr, next, cb) },
                 onLogout = {
@@ -118,9 +126,21 @@ fun MedPrepApp(viewModel: MedPrepViewModel = viewModel()) {
         composable(Routes.ADMIN_CREATE_TEST) {
             AdminCreateTestScreen(
                 existingTest = null,
+                studySchedule = studySchedule,
                 onParseBulk = { raw, subj -> viewModel.parseBulkQuestions(raw, subj) },
-                onSaveTest = { existingId, title, subjectTag, duration, assigned, qs ->
-                    viewModel.saveTest(existingId, title, subjectTag, duration, assigned, qs) {
+                onSaveTest = { existingId, title, subjectTag, duration, assigned, visibility, category, schedDate, syllNotes, qs ->
+                    viewModel.saveTest(
+                        existingId = existingId,
+                        title = title,
+                        subjectTag = subjectTag,
+                        durationMinutes = duration,
+                        isAssigned = assigned,
+                        resultVisibility = visibility,
+                        testCategory = category,
+                        scheduledDate = schedDate,
+                        syllabusNotes = syllNotes,
+                        questions = qs
+                    ) {
                         navController.popBackStack()
                     }
                 },
@@ -136,9 +156,21 @@ fun MedPrepApp(viewModel: MedPrepViewModel = viewModel()) {
             val targetTest = tests.firstOrNull { it.id == testId }
             AdminCreateTestScreen(
                 existingTest = targetTest,
+                studySchedule = studySchedule,
                 onParseBulk = { raw, subj -> viewModel.parseBulkQuestions(raw, subj) },
-                onSaveTest = { existingId, title, subjectTag, duration, assigned, qs ->
-                    viewModel.saveTest(existingId, title, subjectTag, duration, assigned, qs) {
+                onSaveTest = { existingId, title, subjectTag, duration, assigned, visibility, category, schedDate, syllNotes, qs ->
+                    viewModel.saveTest(
+                        existingId = existingId,
+                        title = title,
+                        subjectTag = subjectTag,
+                        durationMinutes = duration,
+                        isAssigned = assigned,
+                        resultVisibility = visibility,
+                        testCategory = category,
+                        scheduledDate = schedDate,
+                        syllabusNotes = syllNotes,
+                        questions = qs
+                    ) {
                         navController.popBackStack()
                     }
                 },
@@ -163,12 +195,17 @@ fun MedPrepApp(viewModel: MedPrepViewModel = viewModel()) {
                 assignedTests = tests.filter { it.isAssigned },
                 attempts = attempts,
                 syncConfig = syncConfig,
+                studentProfile = studentProfile,
+                studySchedule = studySchedule,
+                completedChecklistKeys = completedChecklistKeys,
+                onSaveStudentProfile = { viewModel.saveStudentProfile(it) },
+                onToggleChecklistItem = { viewModel.toggleChecklistItem(it) },
                 onStartExam = { test ->
                     viewModel.startExam(test)
                     navController.navigate(Routes.STUDENT_EXAM)
                 },
-                onOpenAttemptBreakdown = { attemptId ->
-                    navController.navigate(Routes.resultBreakdown(attemptId))
+                onOpenAttemptBreakdown = { attemptId, focusWrong ->
+                    navController.navigate(Routes.resultBreakdown(attemptId, focusWrong))
                 },
                 onOpenSyncModal = { viewModel.openSyncModal() },
                 onLogout = {
@@ -205,12 +242,22 @@ fun MedPrepApp(viewModel: MedPrepViewModel = viewModel()) {
 
         composable(
             route = Routes.RESULT_BREAKDOWN,
-            arguments = listOf(navArgument("attemptId") { type = NavType.StringType })
+            arguments = listOf(
+                navArgument("attemptId") { type = NavType.StringType },
+                navArgument("focusWrong") {
+                    type = NavType.BoolType
+                    defaultValue = false
+                }
+            )
         ) { backStackEntry ->
             val attemptId = backStackEntry.arguments?.getString("attemptId")
+            val focusWrong = backStackEntry.arguments?.getBoolean("focusWrong") ?: false
             val attempt = attempts.firstOrNull { it.id == attemptId }
             ResultBreakdownScreen(
                 attempt = attempt,
+                allAttempts = attempts,
+                isAdminView = currentRole == UserRole.ADMIN,
+                initialFilterIncorrect = focusWrong,
                 onBack = { navController.popBackStack() }
             )
         }

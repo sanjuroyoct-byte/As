@@ -1,0 +1,3455 @@
+{
+  "title": "3rd-Year MBBS + NEET-PG: 6-Month Daily Subtopic Checklist",
+  "dateRange": "01 November 2026 – 30 April 2027",
+  "weeks": [
+    {
+      "weekNumber": 1,
+      "label": "Week 1 | 01 Nov 2026 – 07 Nov 2026",
+      "startDate": "2026-11-01",
+      "endDate": "2026-11-07",
+      "days": [
+        {
+          "dateIso": "2026-11-01",
+          "dateLabel": "01 Nov 2026",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Baseline diagnostic test (50 mixed MCQs) and error-notebook setup",
+          "isTestDay": true,
+          "testKind": "BASELINE",
+          "plannedMcqs": 50,
+          "subtopics": [
+            "Set up the error notebook with separate sections for ENT, Ophthalmology, PSM and FMT",
+            "Take a baseline test: 50 mixed MCQs across ENT, Ophthalmology, PSM and FMT",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "Note your weakest subject and plan extra recall time for it",
+            "Arrange notes, textbooks and question banks for Week 1"
+          ]
+        },
+        {
+          "dateIso": "2026-11-02",
+          "dateLabel": "02 Nov 2026",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Anatomy of the eyeball",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Layers of the eyeball: fibrous (cornea, sclera), vascular (uvea), neural (retina)",
+            "Chambers, angle of the anterior chamber, aqueous humour circulation",
+            "Lens and vitreous: structure, zonules, attachments",
+            "Blood supply: ophthalmic artery branches, central retinal artery, venous drainage",
+            "Nerve supply and extraocular muscles with actions and nerve supply",
+            "Labelled diagram practice: sagittal section of the eye"
+          ]
+        },
+        {
+          "dateIso": "2026-11-03",
+          "dateLabel": "03 Nov 2026",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Anatomy of the external ear and external auditory canal",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Pinna: cartilage framework, landmarks, nerve supply (great auricular, auriculotemporal, Arnold’s nerve) and lymphatics",
+            "External auditory canal: cartilaginous and bony parts, length, isthmus, foramen of Huschke, fissures of Santorini",
+            "Relations of the canal: TMJ, parotid, mastoid, posterior cranial fossa",
+            "Tympanic membrane: layers, pars tensa and pars flaccida, umbo, cone of light, handle of malleus, quadrants",
+            "Blood supply, venous and lymphatic drainage of the external ear",
+            "Sensory supply and referred otalgia (CN V3, VII, IX, X, C2–C3)",
+            "Applied anatomy: furuncle, auricular haematoma, cauliflower ear, wax, foreign body removal",
+            "Labelled diagram practice: tympanic membrane and external canal"
+          ]
+        },
+        {
+          "dateIso": "2026-11-04",
+          "dateLabel": "04 Nov 2026",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Concepts of health and disease; determinants and indicators (chapters 1–2)",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Definitions of health, dimensions and spectrum of health",
+            "Determinants of health; concept of well-being",
+            "Natural history of disease and levels of prevention",
+            "Concept of causation, iceberg phenomenon, epidemiological triad",
+            "Indicators of health: mortality, morbidity, disability, nutritional, social",
+            "Physical Quality of Life Index, Human Development Index, Sustainable Development Goals"
+          ]
+        },
+        {
+          "dateIso": "2026-11-05",
+          "dateLabel": "05 Nov 2026",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Anatomy of the middle ear and Eustachian tube",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Boundaries of the tympanic cavity (roof, floor, medial, lateral, anterior, posterior walls) and contents",
+            "Ossicles (malleus, incus, stapes), their joints, and the tensor tympani and stapedius muscles with nerve supply",
+            "Epitympanum, mesotympanum, hypotympanum; Prussak’s space",
+            "Medial wall landmarks: promontory, oval and round windows, processus cochleariformis, tympanic plexus (Jacobson’s nerve)",
+            "Facial nerve in the middle ear and the chorda tympani",
+            "Mastoid antrum, aditus, air cell types; Macewen’s triangle, Trautmann’s triangle, Citelli’s angle",
+            "Eustachian tube: parts, muscles that open it, infant vs adult differences",
+            "Applied anatomy: spread of infection from the middle ear, glomus tympanicum"
+          ]
+        },
+        {
+          "dateIso": "2026-11-06",
+          "dateLabel": "06 Nov 2026",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Introduction to forensic medicine and legal procedures",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Branches of forensic medicine; Indian legal system, courts and their powers",
+            "Inquest: police, magistrate, coroner",
+            "Summons, oath, types of witness, expert witness, conduct in court",
+            "Dying declaration and dying deposition",
+            "Legal documents: medical certificates, reports, medico-legal case handling",
+            "Law reference: IPC–BNS, CrPC–BNSS and Indian Evidence Act–BSA correspondence"
+          ]
+        },
+        {
+          "dateIso": "2026-11-07",
+          "dateLabel": "07 Nov 2026",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Anatomy of the inner ear; physiology of hearing and balance",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Bony and membranous labyrinth; perilymph vs endolymph (origin, composition, drainage)",
+            "Cochlea: scala vestibuli, media, tympani; organ of Corti, inner vs outer hair cells, tectorial membrane",
+            "Physiology of hearing: impedance matching, travelling wave, tonotopic organisation, cochlear amplifier",
+            "Auditory pathway from cochlear nuclei to the auditory cortex",
+            "Vestibular apparatus: semicircular canals, utricle, saccule; crista ampullaris and macula",
+            "Vestibulo-ocular reflex and the mechanism of nystagmus",
+            "Labyrinthine artery as an end-artery; blood supply of the inner ear",
+            "Sites of lesion: conductive vs sensorineural hearing loss"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 2,
+      "label": "Week 2 | 08 Nov 2026 – 14 Nov 2026",
+      "startDate": "2026-11-08",
+      "endDate": "2026-11-14",
+      "days": [
+        {
+          "dateIso": "2026-11-08",
+          "dateLabel": "08 Nov 2026",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 50 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 50,
+          "subtopics": [
+            "Recall Ophthalmology: Anatomy of the eyeball from memory before reopening notes",
+            "Recall ENT: Anatomy of the external ear and external auditory canal from memory before reopening notes",
+            "Recall PSM: Concepts of health and disease; determinants and indicators (chapters 1–2) from memory before reopening notes",
+            "Recall ENT: Anatomy of the middle ear and Eustachian tube from memory before reopening notes",
+            "Recall FMT: Introduction to forensic medicine and legal procedures from memory before reopening notes",
+            "Recall ENT: Anatomy of the inner ear; physiology of hearing and balance from memory before reopening notes",
+            "Solve 50 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2026-11-09",
+          "dateLabel": "09 Nov 2026",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Optics and physiology of vision",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Refraction, refractive indices, dioptric power; reduced eye",
+            "Lenses and prisms; Snellen’s chart, visual acuity grading",
+            "Accommodation and the near response",
+            "Retinal photoreceptors, phototransduction, dark and light adaptation",
+            "Colour vision and tests (Ishihara)",
+            "Retinoscopy and autorefraction principles"
+          ]
+        },
+        {
+          "dateIso": "2026-11-10",
+          "dateLabel": "10 Nov 2026",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Tuning fork tests and pure-tone audiometry",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Rinne, Weber, absolute bone conduction and Schwabach tests: technique and interpretation",
+            "512 Hz fork, false-negative Rinne, Gelle’s test",
+            "Pure-tone audiometry: air and bone conduction, masking, air–bone gap",
+            "Audiogram patterns: conductive, sensorineural, mixed; Carhart’s notch; 4 kHz noise notch",
+            "Grading of hearing loss (WHO); speech audiometry (SRT, SDS)",
+            "Recruitment (ABLB) and tone decay tests",
+            "Image practice: identify audiogram patterns"
+          ]
+        },
+        {
+          "dateIso": "2026-11-11",
+          "dateLabel": "11 Nov 2026",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Epidemiology I: basic concepts, measurements and rates",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Definition, aims and uses of epidemiology; basic measurements",
+            "Rate, ratio and proportion",
+            "Incidence vs prevalence: relationship and calculations",
+            "Attack rate, secondary attack rate, case fatality rate",
+            "Modes of transmission; incubation period; herd immunity",
+            "Numerical problems on measurements"
+          ]
+        },
+        {
+          "dateIso": "2026-11-12",
+          "dateLabel": "12 Nov 2026",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Impedance audiometry, OAE and BERA",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Tympanometry: types A, As, Ad, B, C and what each indicates",
+            "Acoustic reflex: pathway and use in locating facial nerve lesions",
+            "Otoacoustic emissions: types, uses, newborn hearing screening",
+            "BERA (ABR): waves I–V with generators; uses in retrocochlear lesions, infant screening, brainstem death",
+            "Electrocochleography and vestibular tests: caloric test, ENG/VNG, Dix–Hallpike",
+            "Paediatric hearing assessment: BOA, VRA, play audiometry"
+          ]
+        },
+        {
+          "dateIso": "2026-11-13",
+          "dateLabel": "13 Nov 2026",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Identification",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Corpus delicti, identification of living and dead, importance",
+            "Race, sex, age estimation: ossification centres, dental eruption, epiphyseal fusion",
+            "Stature estimation and skeletal remains",
+            "Dactylography, DNA fingerprinting, superimposition",
+            "Scars, tattoo marks, moles, deformities",
+            "Medico-legal age estimation and its legal importance"
+          ]
+        },
+        {
+          "dateIso": "2026-11-14",
+          "dateLabel": "14 Nov 2026",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Hearing loss: causes and evaluation",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Conductive vs sensorineural vs mixed loss: causes and bedside differentiation",
+            "Congenital SNHL: genetic syndromes (Pendred, Usher, Waardenburg, Jervell–Lange-Nielsen) and TORCH infections",
+            "Presbycusis, noise-induced hearing loss, ototoxic drugs (aminoglycosides, cisplatin, loop diuretics)",
+            "Sudden SNHL: causes, investigations, steroid treatment",
+            "Retrocochlear and autoimmune hearing loss; asymmetric SNHL as a clue to acoustic neuroma",
+            "Management: hearing aids, cochlear implant candidacy, rehabilitation",
+            "National Programme for Prevention and Control of Deafness"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 3,
+      "label": "Week 3 | 15 Nov 2026 – 21 Nov 2026",
+      "startDate": "2026-11-15",
+      "endDate": "2026-11-21",
+      "days": [
+        {
+          "dateIso": "2026-11-15",
+          "dateLabel": "15 Nov 2026",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 50 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 50,
+          "subtopics": [
+            "Recall Ophthalmology: Optics and physiology of vision from memory before reopening notes",
+            "Recall ENT: Tuning fork tests and pure-tone audiometry from memory before reopening notes",
+            "Recall PSM: Epidemiology I: basic concepts, measurements and rates from memory before reopening notes",
+            "Recall ENT: Impedance audiometry, OAE and BERA from memory before reopening notes",
+            "Recall FMT: Identification from memory before reopening notes",
+            "Recall ENT: Hearing loss: causes and evaluation from memory before reopening notes",
+            "Solve 50 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2026-11-16",
+          "dateLabel": "16 Nov 2026",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Errors of refraction",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Emmetropia, myopia, hypermetropia, astigmatism, anisometropia: features and complications",
+            "Presbyopia and aphakia",
+            "Spectacle correction and contact lenses",
+            "Refractive surgery: LASIK, PRK, SMILE, phakic IOLs",
+            "Pathological myopia and its complications",
+            "Numerical problems on lens power and prescriptions"
+          ]
+        },
+        {
+          "dateIso": "2026-11-17",
+          "dateLabel": "17 Nov 2026",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Pinna and external canal diseases; otitis externa",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Pinna: haematoma auris, perichondritis, relapsing polychondritis, keloid, preauricular sinus, microtia",
+            "Wax and foreign bodies of the ear: removal methods and contraindications to syringing",
+            "Acute diffuse otitis externa and furunculosis of the canal: features and treatment",
+            "Otomycosis: Aspergillus niger, features, treatment",
+            "Malignant (necrotising) otitis externa: Pseudomonas, diabetes, granulation at the floor of the canal, facial palsy, investigations, treatment",
+            "Eczematous otitis externa; herpes zoster oticus (Ramsay Hunt syndrome)",
+            "Keratosis obturans vs canal cholesteatoma; exostoses and osteoma",
+            "Important clinical images and NEET-PG MCQs on otitis externa"
+          ]
+        },
+        {
+          "dateIso": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Epidemiology II: study designs",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Descriptive studies: case reports, case series, ecological, cross-sectional",
+            "Case-control studies: odds ratio, matching, biases",
+            "Cohort studies: relative risk, attributable risk, population attributable risk",
+            "Comparison of study designs; choosing the right design",
+            "Numerical problems: OR, RR, AR",
+            "Common MCQ traps"
+          ]
+        },
+        {
+          "dateIso": "2026-11-19",
+          "dateLabel": "19 Nov 2026",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Acute otitis media and otitis media with effusion",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Eustachian tube dysfunction; pathogenesis and predisposing factors",
+            "Stages of ASOM: tubal occlusion, hyperaemia, exudation, suppuration, coalescence, resolution",
+            "Symptoms, signs and otoscopic findings in each stage",
+            "Causative organisms: S. pneumoniae, H. influenzae, M. catarrhalis, viruses",
+            "Medical management: antibiotics, analgesics, decongestants; indications for myringotomy",
+            "Complications of AOM: mastoiditis, facial palsy, labyrinthitis",
+            "Otitis media with effusion (glue ear): causes, features, type B tympanogram, grommet insertion, adenoidectomy",
+            "Adhesive otitis media, tympanosclerosis, otitic barotrauma"
+          ]
+        },
+        {
+          "dateIso": "2026-11-20",
+          "dateLabel": "20 Nov 2026",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Death and postmortem changes",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Definitions of death, brain death and transplantation law, suspended animation",
+            "Immediate signs; algor mortis, livor mortis, rigor mortis, cadaveric spasm",
+            "Decomposition, adipocere, mummification",
+            "Estimation of time since death",
+            "Sudden natural death: common causes",
+            "Postmortem artefacts and viscera preservation"
+          ]
+        },
+        {
+          "dateIso": "2026-11-21",
+          "dateLabel": "21 Nov 2026",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Chronic suppurative otitis media (CSOM)",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Definition and classification: tubotympanic (safe) vs atticoantral (unsafe)",
+            "Aetiopathogenesis and risk factors",
+            "Clinical features: type of discharge, hearing loss, perforation types (central, marginal, attic)",
+            "Examination and tests: tuning forks, PTA, culture, X-ray mastoid and HRCT temporal bone",
+            "Medical management: aural toilet, topical antibiotics, dry mopping, water precautions",
+            "Surgery: myringoplasty, tympanoplasty (Wullstein types), canal wall up vs canal wall down mastoidectomy",
+            "Ossicular reconstruction (PORP, TORP)",
+            "Comparison table: safe vs unsafe CSOM"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 4,
+      "label": "Week 4 | 22 Nov 2026 – 28 Nov 2026",
+      "startDate": "2026-11-22",
+      "endDate": "2026-11-28",
+      "days": [
+        {
+          "dateIso": "2026-11-22",
+          "dateLabel": "22 Nov 2026",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 50 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 50,
+          "subtopics": [
+            "Recall Ophthalmology: Errors of refraction from memory before reopening notes",
+            "Recall ENT: Pinna and external canal diseases; otitis externa from memory before reopening notes",
+            "Recall PSM: Epidemiology II: study designs from memory before reopening notes",
+            "Recall ENT: Acute otitis media and otitis media with effusion from memory before reopening notes",
+            "Recall FMT: Death and postmortem changes from memory before reopening notes",
+            "Recall ENT: Chronic suppurative otitis media (CSOM) from memory before reopening notes",
+            "Solve 50 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2026-11-23",
+          "dateLabel": "23 Nov 2026",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Cataract: types and clinical features",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Lens anatomy and metabolism; classification of cataracts",
+            "Senile cataract: nuclear, cortical (stages — incipient, immature, mature, hypermature), posterior subcapsular",
+            "Congenital and developmental cataracts",
+            "Secondary cataract: diabetic, steroid, traumatic, complicated",
+            "Special signs: sunflower cataract, Christmas-tree cataract, snowflake cataract",
+            "Morgagnian cataract and lens-induced glaucoma"
+          ]
+        },
+        {
+          "dateIso": "2026-11-24",
+          "dateLabel": "24 Nov 2026",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Cholesteatoma and complications of CSOM",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Cholesteatoma: congenital vs acquired; theories (invagination, metaplasia, immigration, basal cell hyperplasia)",
+            "Clinical features, CT findings, bone erosion and lateral semicircular canal fistula (fistula test)",
+            "Extracranial complications: mastoiditis, Bezold’s, Citelli’s, Luc’s abscess, zygomatic abscess, Gradenigo’s syndrome, facial palsy, labyrinthitis",
+            "Intracranial complications: extradural abscess, meningitis, brain abscess (temporal lobe, cerebellum), subdural abscess, lateral sinus thrombophlebitis, otitic hydrocephalus",
+            "Signs of lateral sinus thrombosis: Griesinger’s sign, Tobey–Ayer test, picket-fence fever",
+            "Investigations and emergency management; mastoidectomy",
+            "Image and MCQ practice on complications"
+          ]
+        },
+        {
+          "dateIso": "2026-11-25",
+          "dateLabel": "25 Nov 2026",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Epidemiology III: experimental studies, bias and causation",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Randomised controlled trials: phases, randomisation, blinding",
+            "Types of bias and confounding, and how to control them",
+            "Association vs causation; Bradford Hill criteria",
+            "Types of association",
+            "Koch’s and Henle’s postulates",
+            "Meta-analysis and systematic reviews"
+          ]
+        },
+        {
+          "dateIso": "2026-11-26",
+          "dateLabel": "26 Nov 2026",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Otosclerosis",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Pathology, site (fissula ante fenestram), genetics, effect of pregnancy",
+            "Clinical features: progressive conductive loss, paracusis willisii, tinnitus, Schwartze sign",
+            "Tests: negative Rinne and Gelle’s, Carhart’s notch, As tympanogram, absent stapedial reflex",
+            "Stapedial vs cochlear (retrofenestral) otosclerosis",
+            "Management: hearing aid, stapedotomy vs stapedectomy and complications, sodium fluoride",
+            "Differential diagnosis: ossicular discontinuity, OME, Paget’s disease, osteogenesis imperfecta"
+          ]
+        },
+        {
+          "dateIso": "2026-11-27",
+          "dateLabel": "27 Nov 2026",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Medico-legal autopsy and exhumation",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Types of autopsy (medico-legal, clinical, anatomical, virtual)",
+            "Legal requirements, autopsy procedure, order of examination, incisions",
+            "Preservation and dispatch of viscera",
+            "Autopsy report and opinion",
+            "Exhumation: procedure and legal aspects",
+            "Postmortem findings in unnatural deaths"
+          ]
+        },
+        {
+          "dateIso": "2026-11-28",
+          "dateLabel": "28 Nov 2026",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Vertigo, Ménière’s disease and vestibular disorders",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Approach to vertigo: peripheral vs central features and nystagmus patterns",
+            "BPPV: posterior canal, Dix–Hallpike test, Epley manoeuvre",
+            "Ménière’s disease: endolymphatic hydrops, triad plus aural fullness, diagnostic criteria, Tumarkin’s crisis",
+            "Treatment: salt restriction, betahistine, intratympanic gentamicin or steroid, endolymphatic sac surgery",
+            "Vestibular neuronitis, labyrinthitis, perilymph fistula, ototoxicity",
+            "Central causes: vertebrobasilar insufficiency, acoustic neuroma",
+            "Vestibular suppressants and rehabilitation exercises"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 5,
+      "label": "Week 5 | 29 Nov 2026 – 05 Dec 2026",
+      "startDate": "2026-11-29",
+      "endDate": "2026-12-05",
+      "days": [
+        {
+          "dateIso": "2026-11-29",
+          "dateLabel": "29 Nov 2026",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Monthly checkpoint: mixed test (100 MCQs) and revision of the last four weeks",
+          "isTestDay": true,
+          "testKind": "MONTHLY",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Cataract: types and clinical features from memory before reopening notes",
+            "Recall ENT: Cholesteatoma and complications of CSOM from memory before reopening notes",
+            "Recall PSM: Epidemiology III: experimental studies, bias and causation from memory before reopening notes",
+            "Recall ENT: Otosclerosis from memory before reopening notes",
+            "Recall FMT: Medico-legal autopsy and exhumation from memory before reopening notes",
+            "Recall ENT: Vertigo, Ménière’s disease and vestibular disorders from memory before reopening notes",
+            "Revise the error notebook entries of the last four weeks",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2026-11-30",
+          "dateLabel": "30 Nov 2026",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Cataract surgery and complications",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Preoperative evaluation: biometry, IOL power calculation",
+            "Surgical techniques: ECCE, SICS, phacoemulsification; intraocular lens types",
+            "Intraoperative complications: posterior capsule rupture, vitreous loss",
+            "Postoperative complications: endophthalmitis, posterior capsular opacification, cystoid macular oedema, striate keratopathy",
+            "Paediatric cataract surgery and timing",
+            "Posterior capsulotomy (Nd:YAG)"
+          ]
+        },
+        {
+          "dateIso": "2026-12-01",
+          "dateLabel": "01 Dec 2026",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Facial nerve and facial palsy",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Course and segments of the facial nerve; branches in the temporal bone (greater petrosal, nerve to stapedius, chorda tympani)",
+            "Topognostic tests: Schirmer, stapedial reflex, taste, salivary flow",
+            "Causes: Bell’s palsy, Ramsay Hunt syndrome, CSOM, temporal bone fracture, parotid tumours, acoustic neuroma",
+            "House–Brackmann grading",
+            "Electrodiagnostic tests: nerve excitability test, ENoG, EMG",
+            "Management: steroids with or without antivirals, eye care, decompression, nerve grafting",
+            "UMN vs LMN facial palsy"
+          ]
+        },
+        {
+          "dateIso": "2026-12-02",
+          "dateLabel": "02 Dec 2026",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Screening, diagnostic tests and surveillance",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Screening: principles, criteria of Wilson and Jungner, lead-time bias",
+            "Sensitivity, specificity, positive and negative predictive values",
+            "Likelihood ratio, ROC curve",
+            "Surveillance: types, sources of data, sentinel surveillance",
+            "Investigation of an epidemic: steps, epidemic curve",
+            "Numerical problems on screening"
+          ]
+        },
+        {
+          "dateIso": "2026-12-03",
+          "dateLabel": "03 Dec 2026",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Ear trauma, tumours, tinnitus and hearing rehabilitation",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Traumatic perforation of the tympanic membrane, blast injury, barotrauma, haemotympanum",
+            "Temporal bone fractures: longitudinal vs transverse, features and complications",
+            "Glomus tumours: pulsatile tinnitus, rising-sun sign, Fisch classification",
+            "Acoustic neuroma (vestibular schwannoma): features, MRI, treatment; NF2",
+            "Tinnitus: causes, evaluation, management",
+            "Hearing aids, cochlear implants (candidacy, components), BAHA, middle ear implants",
+            "Summary of ear surgeries: myringotomy, tympanoplasty, mastoidectomy"
+          ]
+        },
+        {
+          "dateIso": "2026-12-04",
+          "dateLabel": "04 Dec 2026",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Mechanical injuries: abrasions, contusions and lacerations",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Definition and classification of injuries",
+            "Abrasion types and age of abrasions",
+            "Contusion (bruise): features, ageing, differences from postmortem lividity",
+            "Laceration: types, features and differences from incised wounds",
+            "Medico-legal importance, antemortem vs postmortem injuries",
+            "Defence wounds and patterned injuries"
+          ]
+        },
+        {
+          "dateIso": "2026-12-05",
+          "dateLabel": "05 Dec 2026",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Anatomy of the external nose and nasal cavity",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "External nose: bony and cartilaginous framework, landmarks, nerve supply",
+            "Lateral nasal wall: turbinates, meatuses and their openings",
+            "Nasal septum: components and blood supply",
+            "Blood supply: ICA and ECA contributions; Little’s area (Kiesselbach’s plexus), Woodruff’s plexus",
+            "Nerve supply: olfactory nerve, ophthalmic and maxillary divisions, autonomic supply",
+            "Lymphatic drainage; olfactory epithelium and cribriform plate",
+            "Applied anatomy: bleeding sites, septal deviation, nasal fractures"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 6,
+      "label": "Week 6 | 06 Dec 2026 – 12 Dec 2026",
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-12",
+      "days": [
+        {
+          "dateIso": "2026-12-06",
+          "dateLabel": "06 Dec 2026",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 50 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 50,
+          "subtopics": [
+            "Recall Ophthalmology: Cataract surgery and complications from memory before reopening notes",
+            "Recall ENT: Facial nerve and facial palsy from memory before reopening notes",
+            "Recall PSM: Screening, diagnostic tests and surveillance from memory before reopening notes",
+            "Recall ENT: Ear trauma, tumours, tinnitus and hearing rehabilitation from memory before reopening notes",
+            "Recall FMT: Mechanical injuries: abrasions, contusions and lacerations from memory before reopening notes",
+            "Recall ENT: Anatomy of the external nose and nasal cavity from memory before reopening notes",
+            "Solve 50 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2026-12-07",
+          "dateLabel": "07 Dec 2026",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Glaucoma I: aqueous dynamics and types",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Aqueous production and drainage; factors determining intraocular pressure",
+            "Classification of glaucomas",
+            "Primary open-angle glaucoma: features, optic disc cupping, risk factors",
+            "Primary angle-closure glaucoma: stages, acute attack features",
+            "Secondary glaucomas: neovascular, steroid-induced, lens-induced, uveitic",
+            "Congenital glaucoma (buphthalmos): Haab’s striae",
+            "Normal-tension glaucoma and ocular hypertension"
+          ]
+        },
+        {
+          "dateIso": "2026-12-08",
+          "dateLabel": "08 Dec 2026",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Paranasal sinuses and physiology of the nose",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Maxillary, frontal, ethmoid and sphenoid sinuses: location, drainage, relations, development",
+            "Osteomeatal complex; agger nasi, Haller and Onodi cells",
+            "Functions of the nose: air-conditioning, filtration, olfaction, resonance; mucociliary clearance",
+            "Nasal cycle and nasal reflexes",
+            "Radiology: Water’s view, Caldwell view, CT PNS",
+            "Applied anatomy: spread of sinus infection to the orbit and cranial cavity"
+          ]
+        },
+        {
+          "dateIso": "2026-12-09",
+          "dateLabel": "09 Dec 2026",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Biostatistics I: data, central tendency and dispersion",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Types of data and scales of measurement",
+            "Presentation of data: tables, histogram, frequency polygon",
+            "Mean, median, mode",
+            "Measures of dispersion: range, standard deviation, variance",
+            "Normal distribution and standard error",
+            "Numerical problems"
+          ]
+        },
+        {
+          "dateIso": "2026-12-10",
+          "dateLabel": "10 Dec 2026",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Epistaxis",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Causes: local, systemic (hypertension, coagulopathy, HHT), idiopathic",
+            "Anterior vs posterior epistaxis; common bleeding sites",
+            "First aid: posture, pressure over the soft part of the nose, ice",
+            "Anterior nasal packing, posterior packing, chemical cautery (silver nitrate), electrocautery",
+            "Endoscopic cautery and arterial ligation (sphenopalatine, anterior ethmoidal, external carotid); embolisation",
+            "Epistaxis in children vs the elderly; juvenile angiofibroma",
+            "Complications of nasal packing and hospital management"
+          ]
+        },
+        {
+          "dateIso": "2026-12-11",
+          "dateLabel": "11 Dec 2026",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Incised, stab and chop wounds; fractures and regional injuries",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Incised wound, stab wound, chop wound: features and differences",
+            "Cut throat: suicidal, homicidal, accidental",
+            "Fracture types and medico-legal implications",
+            "Head injury: skull fractures, extradural, subdural, subarachnoid haemorrhage, diffuse axonal injury",
+            "Injuries to chest, abdomen, spine",
+            "Road traffic accident injuries; railway injuries; blast injuries"
+          ]
+        },
+        {
+          "dateIso": "2026-12-12",
+          "dateLabel": "12 Dec 2026",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Rhinitis and allergic rhinitis",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Acute rhinitis; chronic hypertrophic rhinitis; rhinitis medicamentosa",
+            "Allergic rhinitis: type I hypersensitivity, ARIA classification, symptoms, allergic salute, shiners, Dennie’s lines",
+            "Investigations: skin prick test, serum IgE, nasal eosinophils",
+            "Treatment: allergen avoidance, antihistamines, intranasal steroids, immunotherapy",
+            "Vasomotor rhinitis and NARES",
+            "Atrophic rhinitis (ozaena): Klebsiella ozaenae, features, treatment, Young’s operation"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 7,
+      "label": "Week 7 | 13 Dec 2026 – 19 Dec 2026",
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-19",
+      "days": [
+        {
+          "dateIso": "2026-12-13",
+          "dateLabel": "13 Dec 2026",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 50 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 50,
+          "subtopics": [
+            "Recall Ophthalmology: Glaucoma I: aqueous dynamics and types from memory before reopening notes",
+            "Recall ENT: Paranasal sinuses and physiology of the nose from memory before reopening notes",
+            "Recall PSM: Biostatistics I: data, central tendency and dispersion from memory before reopening notes",
+            "Recall ENT: Epistaxis from memory before reopening notes",
+            "Recall FMT: Incised, stab and chop wounds; fractures and regional injuries from memory before reopening notes",
+            "Recall ENT: Rhinitis and allergic rhinitis from memory before reopening notes",
+            "Solve 50 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2026-12-14",
+          "dateLabel": "14 Dec 2026",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Glaucoma II: investigations and management",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Tonometry: Goldmann applanation, Schiotz, non-contact",
+            "Gonioscopy and Shaffer grading",
+            "Perimetry: visual field defects in glaucoma (Bjerrum’s scotoma, nasal step)",
+            "OCT of the nerve fibre layer, pachymetry",
+            "Medical treatment: prostaglandin analogues, beta-blockers, alpha-agonists, carbonic anhydrase inhibitors, miotics, osmotics",
+            "Laser: peripheral iridotomy, trabeculoplasty; surgery: trabeculectomy, drainage devices",
+            "Management of acute angle-closure attack"
+          ]
+        },
+        {
+          "dateIso": "2026-12-15",
+          "dateLabel": "15 Dec 2026",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Granulomatous and specific infections of the nose",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Rhinoscleroma: Klebsiella rhinoscleromatis, Mikulicz cells, Russell bodies, stages",
+            "Rhinosporidiosis: Rhinosporidium seeberi, strawberry-like polyp, treatment",
+            "Nasal tuberculosis, syphilis, leprosy, lupus vulgaris",
+            "Wegener’s granulomatosis (GPA) and midline lethal granuloma",
+            "Nasal diphtheria and nasal vestibulitis",
+            "Differential diagnosis of granulomatous nasal lesions"
+          ]
+        },
+        {
+          "dateIso": "2026-12-16",
+          "dateLabel": "16 Dec 2026",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Biostatistics II: sampling and tests of significance",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Sampling methods: simple random, stratified, cluster, systematic",
+            "Sampling errors, sample size",
+            "Tests of significance: t-test, chi-square, ANOVA, non-parametric tests",
+            "Type I and II errors, p-value, confidence intervals",
+            "Correlation and regression",
+            "Choosing the appropriate test"
+          ]
+        },
+        {
+          "dateIso": "2026-12-17",
+          "dateLabel": "17 Dec 2026",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Acute and chronic sinusitis",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Predisposing factors, organisms, pathophysiology",
+            "Acute sinusitis: symptoms, signs, points of tenderness, diagnosis, treatment",
+            "Chronic rhinosinusitis: diagnostic criteria, features, CT findings",
+            "Treatment: nasal steroids, saline irrigation, antral lavage, Caldwell–Luc operation, FESS (Messerklinger)",
+            "Special features of frontal, ethmoid and sphenoid sinusitis",
+            "Dental sinusitis",
+            "Image practice: CT PNS signs"
+          ]
+        },
+        {
+          "dateIso": "2026-12-18",
+          "dateLabel": "18 Dec 2026",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Asphyxial deaths: hanging, strangulation and smothering",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Classification of asphyxia; pathophysiology and signs",
+            "Hanging: typical vs atypical, ligature mark, findings, suicidal vs homicidal",
+            "Judicial hanging: long drop; hangman’s fracture",
+            "Ligature strangulation vs manual throttling",
+            "Smothering, choking, gagging, burking",
+            "Postmortem findings and fatal period"
+          ]
+        },
+        {
+          "dateIso": "2026-12-19",
+          "dateLabel": "19 Dec 2026",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Complications of sinusitis and fungal sinusitis",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Orbital complications: Chandler’s classification (preseptal cellulitis to cavernous sinus thrombosis)",
+            "Intracranial complications: meningitis, extradural and subdural abscess, brain abscess, cavernous sinus thrombosis",
+            "Osteomyelitis: Pott’s puffy tumour, maxillary osteomyelitis in infants",
+            "Allergic fungal sinusitis, fungal ball, invasive fulminant fungal sinusitis (mucormycosis)",
+            "Mucocele and pyocele",
+            "Management priorities and imaging"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 8,
+      "label": "Week 8 | 20 Dec 2026 – 26 Dec 2026",
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-26",
+      "days": [
+        {
+          "dateIso": "2026-12-20",
+          "dateLabel": "20 Dec 2026",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 50 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 50,
+          "subtopics": [
+            "Recall Ophthalmology: Glaucoma II: investigations and management from memory before reopening notes",
+            "Recall ENT: Granulomatous and specific infections of the nose from memory before reopening notes",
+            "Recall PSM: Biostatistics II: sampling and tests of significance from memory before reopening notes",
+            "Recall ENT: Acute and chronic sinusitis from memory before reopening notes",
+            "Recall FMT: Asphyxial deaths: hanging, strangulation and smothering from memory before reopening notes",
+            "Recall ENT: Complications of sinusitis and fungal sinusitis from memory before reopening notes",
+            "Solve 50 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2026-12-21",
+          "dateLabel": "21 Dec 2026",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Conjunctiva: infections, allergies and degenerations",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Anatomy of the conjunctiva",
+            "Bacterial, viral and chlamydial conjunctivitis; ophthalmia neonatorum",
+            "Trachoma: WHO simplified grading, complications, SAFE strategy",
+            "Vernal keratoconjunctivitis, allergic conjunctivitis",
+            "Pterygium, pinguecula, conjunctival xerosis; Bitot’s spots",
+            "Dry eye: causes, tear film, Schirmer’s test"
+          ]
+        },
+        {
+          "dateIso": "2026-12-22",
+          "dateLabel": "22 Dec 2026",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Nasal polyps",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Ethmoidal vs antrochoanal polyp: age, laterality, origin, recurrence",
+            "Pathogenesis; associations: asthma, aspirin sensitivity (Samter’s triad), cystic fibrosis, Kartagener’s syndrome",
+            "Clinical features, staging, CT findings",
+            "Treatment: steroids, polypectomy, FESS; antrochoanal polyp removal",
+            "Unilateral polyp: think of tumour, angiofibroma or encephalocele",
+            "Differential diagnosis: inverted papilloma, glioma, meningoencephalocele (Furstenberg test)"
+          ]
+        },
+        {
+          "dateIso": "2026-12-23",
+          "dateLabel": "23 Dec 2026",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Communicable diseases I: general epidemiology and respiratory infections",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Chain of infection, modes of transmission, levels of prevention",
+            "Disease control principles: isolation, quarantine, disinfection",
+            "Measles, mumps, rubella, chickenpox: epidemiology and control",
+            "Diphtheria, whooping cough, influenza, COVID-19",
+            "Tuberculosis epidemiology (programme in later topic)",
+            "Acute respiratory infections in children"
+          ]
+        },
+        {
+          "dateIso": "2026-12-24",
+          "dateLabel": "24 Dec 2026",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Deviated nasal septum, nasal trauma and congenital anomalies",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Causes, types and complications of DNS",
+            "Septoplasty vs submucous resection: indications and complications",
+            "Septal haematoma and septal abscess: features, treatment, saddle nose",
+            "Nasal bone fractures: examination and timing of reduction",
+            "CSF rhinorrhoea: causes, diagnosis (beta-2 transferrin), management",
+            "Septal perforation: causes, features, treatment",
+            "Choanal atresia, nasal dermoid, encephalocele"
+          ]
+        },
+        {
+          "dateIso": "2026-12-25",
+          "dateLabel": "25 Dec 2026",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Drowning and traumatic asphyxia",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Types of drowning: wet, dry, immersion, secondary",
+            "Physiology and cause of death",
+            "Postmortem signs: froth, cutis anserina, washerwoman’s hands, diatoms test",
+            "Differentiation of antemortem vs postmortem drowning",
+            "Traumatic and postural asphyxia",
+            "Cadaveric changes in water"
+          ]
+        },
+        {
+          "dateIso": "2026-12-26",
+          "dateLabel": "26 Dec 2026",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Tumours of the nose and paranasal sinuses",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Benign: inverted papilloma, osteoma, haemangioma",
+            "Malignant: squamous cell carcinoma of the maxilla, adenocarcinoma (woodworkers), olfactory neuroblastoma",
+            "Ohngren’s line and spread patterns",
+            "Staging and treatment of carcinoma maxilla",
+            "Symptoms by stage (nasal, oral, ocular, facial)"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 9,
+      "label": "Week 9 | 27 Dec 2026 – 02 Jan 2027",
+      "startDate": "2026-12-27",
+      "endDate": "2027-01-02",
+      "days": [
+        {
+          "dateIso": "2026-12-27",
+          "dateLabel": "27 Dec 2026",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Monthly checkpoint: mixed test (100 MCQs) and revision of the last four weeks",
+          "isTestDay": true,
+          "testKind": "MONTHLY",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Conjunctiva: infections, allergies and degenerations from memory before reopening notes",
+            "Recall ENT: Nasal polyps from memory before reopening notes",
+            "Recall PSM: Communicable diseases I: general epidemiology and respiratory infections from memory before reopening notes",
+            "Recall ENT: Deviated nasal septum, nasal trauma and congenital anomalies from memory before reopening notes",
+            "Recall FMT: Drowning and traumatic asphyxia from memory before reopening notes",
+            "Recall ENT: Tumours of the nose and paranasal sinuses from memory before reopening notes",
+            "Revise the error notebook entries of the last four weeks",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2026-12-28",
+          "dateLabel": "28 Dec 2026",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Cornea: keratitis, ulcers and dystrophies",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Corneal layers and transparency",
+            "Bacterial, fungal and viral keratitis (herpes simplex dendritic ulcer); corneal ulcer management",
+            "Acanthamoeba keratitis; hypopyon ulcer",
+            "Keratoconus: signs (Munson’s sign, Fleischer ring) and corneal collagen cross-linking",
+            "Corneal dystrophies and degenerations; arcus senilis",
+            "Keratoplasty and eye banking"
+          ]
+        },
+        {
+          "dateIso": "2026-12-29",
+          "dateLabel": "29 Dec 2026",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Nasopharynx: adenoids, angiofibroma and carcinoma",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Anatomy of the nasopharynx: fossa of Rosenmüller, torus tubarius, relations",
+            "Adenoids: adenoid facies, X-ray soft tissue nasopharynx, adenoidectomy indications",
+            "Juvenile nasopharyngeal angiofibroma: age, sex, features, Holman–Miller sign, staging, management",
+            "Nasopharyngeal carcinoma: EBV, WHO types, Trotter’s triad, treatment",
+            "Antrochoanal polyp and Thornwaldt’s cyst"
+          ]
+        },
+        {
+          "dateIso": "2026-12-30",
+          "dateLabel": "30 Dec 2026",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Communicable diseases II: intestinal infections and hepatitis",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Poliomyelitis: eradication strategies and AFP surveillance",
+            "Cholera, typhoid, acute diarrhoeal diseases and ORS",
+            "Food poisoning, hepatitis A to E",
+            "Amoebiasis, helminthic infections, hookworm",
+            "Control measures and sanitation",
+            "Outbreak investigation"
+          ]
+        },
+        {
+          "dateIso": "2026-12-31",
+          "dateLabel": "31 Dec 2026",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Anatomy of the pharynx and tonsils",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Divisions of the pharynx and constrictor muscles; Killian’s dehiscence",
+            "Waldeyer’s ring and its components",
+            "Palatine tonsil: blood supply, nerve supply, relations, lymphatic drainage",
+            "Fascial spaces related to the pharynx",
+            "Physiology of swallowing: oral, pharyngeal and oesophageal phases",
+            "Applied anatomy: post-tonsillectomy bleeding, referred otalgia"
+          ]
+        },
+        {
+          "dateIso": "2027-01-01",
+          "dateLabel": "01 Jan 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Firearm injuries",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Classification of firearms; ammunition",
+            "Wounds of entry vs exit; range of fire: contact, near, close, distant",
+            "Shotgun injuries; rifled firearm injuries",
+            "Blackening, tattooing, scorching, burning",
+            "Medico-legal examination, ballistics, preservation of bullets and clothing",
+            "Homicidal vs suicidal vs accidental firearm injuries"
+          ]
+        },
+        {
+          "dateIso": "2027-01-02",
+          "dateLabel": "02 Jan 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Acute and chronic tonsillitis; tonsillectomy",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Acute tonsillitis types (catarrhal, follicular, membranous, parenchymatous); group A streptococcus",
+            "Complications: quinsy, rheumatic fever, glomerulonephritis",
+            "Chronic tonsillitis: features and differential diagnosis",
+            "Diphtheria, infectious mononucleosis, Vincent’s angina, agranulocytosis: tonsillar appearance",
+            "Tonsillectomy: indications (Paradise criteria), contraindications, techniques",
+            "Complications of tonsillectomy: primary, reactionary and secondary haemorrhage"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 10,
+      "label": "Week 10 | 03 Jan 2027 – 09 Jan 2027",
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-09",
+      "days": [
+        {
+          "dateIso": "2027-01-03",
+          "dateLabel": "03 Jan 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 75 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 75,
+          "subtopics": [
+            "Recall Ophthalmology: Cornea: keratitis, ulcers and dystrophies from memory before reopening notes",
+            "Recall ENT: Nasopharynx: adenoids, angiofibroma and carcinoma from memory before reopening notes",
+            "Recall PSM: Communicable diseases II: intestinal infections and hepatitis from memory before reopening notes",
+            "Recall ENT: Anatomy of the pharynx and tonsils from memory before reopening notes",
+            "Recall FMT: Firearm injuries from memory before reopening notes",
+            "Recall ENT: Acute and chronic tonsillitis; tonsillectomy from memory before reopening notes",
+            "Solve 75 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-01-04",
+          "dateLabel": "04 Jan 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Sclera and uveal tract: scleritis and uveitis",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Episcleritis vs scleritis",
+            "Classification of uveitis: anterior, intermediate, posterior, panuveitis",
+            "Anterior uveitis: symptoms, signs (keratic precipitates, flare, cells, synechiae), complications",
+            "Causes and associations: HLA-B27, sarcoidosis, TB, JIA, Behçet’s disease",
+            "Treatment: steroids, cycloplegics, immunosuppressants",
+            "Sympathetic ophthalmitis and endophthalmitis",
+            "Choroiditis and toxoplasmosis"
+          ]
+        },
+        {
+          "dateIso": "2027-01-05",
+          "dateLabel": "05 Jan 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Pharyngeal abscesses and deep neck space infections",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Peritonsillar abscess (quinsy): features, trismus, aspiration, incision and drainage, hot tonsillectomy",
+            "Parapharyngeal abscess: pre-styloid and post-styloid spaces, features, Burns’ incision",
+            "Retropharyngeal abscess: acute (children) vs chronic (TB), lateral neck X-ray, drainage",
+            "Ludwig’s angina: features and management",
+            "Lemierre’s syndrome",
+            "Neck spaces and fascial layers; CT neck with contrast"
+          ]
+        },
+        {
+          "dateIso": "2027-01-06",
+          "dateLabel": "06 Jan 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Communicable diseases III: arthropod-borne diseases and zoonoses",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Malaria: epidemiology, vector control, programme",
+            "Dengue, chikungunya, Zika, Japanese encephalitis",
+            "Filariasis and kala-azar",
+            "Rabies: prophylaxis categories",
+            "Plague, leptospirosis, brucellosis, anthrax, KFD",
+            "Vector biology and control"
+          ]
+        },
+        {
+          "dateIso": "2027-01-07",
+          "dateLabel": "07 Jan 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Pharyngitis, dysphagia and tumours of the pharynx",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Acute and chronic pharyngitis; granular pharyngitis",
+            "Approach to dysphagia; Plummer–Vinson (Paterson–Brown–Kelly) syndrome",
+            "Carcinoma of the oropharynx, pyriform fossa and post-cricoid region: features, staging, treatment",
+            "Pharyngeal pouch (Zenker’s): features, barium swallow, treatment",
+            "Laryngopharyngeal reflux",
+            "Oesophageal causes of dysphagia: achalasia, stricture, carcinoma"
+          ]
+        },
+        {
+          "dateIso": "2027-01-08",
+          "dateLabel": "08 Jan 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Thermal, electrical and other physical injuries",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Burns: classification, rule of nines, causes of death, antemortem vs postmortem burns",
+            "Scalds, heat stroke, heat exhaustion",
+            "Cold injuries: frostbite, hypothermia",
+            "Electrical injuries: electrocution, electric marks, lightning (Lichtenberg figure)",
+            "Radiation injuries; starvation and neglect",
+            "Dowry death and bride burning: medico-legal aspects"
+          ]
+        },
+        {
+          "dateIso": "2027-01-09",
+          "dateLabel": "09 Jan 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Foreign bodies in the ear, nose, throat, airway and oesophagus",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Ear foreign bodies: live insects, vegetable matter, removal methods",
+            "Nasal foreign body: unilateral foul discharge, rhinolith, button battery risk",
+            "Pharyngeal and oesophageal foreign bodies: sites of lodgement, fish bone, coin, X-ray, oesophagoscopy",
+            "Airway foreign body: presentation, Heimlich manoeuvre, bronchoscopy, complications",
+            "Corrosive ingestion: assessment and management"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 11,
+      "label": "Week 11 | 10 Jan 2027 – 16 Jan 2027",
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-16",
+      "days": [
+        {
+          "dateIso": "2027-01-10",
+          "dateLabel": "10 Jan 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 75 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 75,
+          "subtopics": [
+            "Recall Ophthalmology: Sclera and uveal tract: scleritis and uveitis from memory before reopening notes",
+            "Recall ENT: Pharyngeal abscesses and deep neck space infections from memory before reopening notes",
+            "Recall PSM: Communicable diseases III: arthropod-borne diseases and zoonoses from memory before reopening notes",
+            "Recall ENT: Pharyngitis, dysphagia and tumours of the pharynx from memory before reopening notes",
+            "Recall FMT: Thermal, electrical and other physical injuries from memory before reopening notes",
+            "Recall ENT: Foreign bodies in the ear, nose, throat, airway and oesophagus from memory before reopening notes",
+            "Solve 75 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-01-11",
+          "dateLabel": "11 Jan 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Retina: anatomy and vascular disorders",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Layers of the retina and the macula",
+            "Hypertensive retinopathy: Keith–Wagener grading",
+            "Central retinal artery occlusion: cherry-red spot, management",
+            "Central and branch retinal vein occlusion: types and treatment",
+            "Retinal haemorrhage patterns",
+            "Fundus fluorescein angiography and OCT basics"
+          ]
+        },
+        {
+          "dateIso": "2027-01-12",
+          "dateLabel": "12 Jan 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Anatomy and physiology of the larynx",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Laryngeal cartilages, joints, membranes and ligaments; Reinke’s space",
+            "Intrinsic and extrinsic muscles with actions; posterior cricoarytenoid as the only abductor",
+            "Nerve supply: recurrent laryngeal and superior laryngeal nerves; Semon’s law; Galen’s anastomosis",
+            "Blood supply and lymphatics; supraglottis, glottis, subglottis",
+            "Physiology: phonation (myoelastic–aerodynamic theory), respiration, protection",
+            "Infant vs adult larynx"
+          ]
+        },
+        {
+          "dateIso": "2027-01-13",
+          "dateLabel": "13 Jan 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Communicable diseases IV: STIs, HIV/AIDS, surface infections and hospital infections",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "STIs: epidemiology and syndromic management",
+            "HIV/AIDS: epidemiology, transmission, NACP",
+            "Tetanus, leprosy, trachoma",
+            "Hospital-acquired infections",
+            "Newer and emerging diseases",
+            "Biomedical waste in infection control"
+          ]
+        },
+        {
+          "dateIso": "2027-01-14",
+          "dateLabel": "14 Jan 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Laryngitis and laryngeal infections",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Acute laryngitis and chronic laryngitis types",
+            "Acute epiglottitis: Haemophilus influenzae type b, thumb sign, airway-first management",
+            "Laryngotracheobronchitis (croup): steeple sign, treatment",
+            "Laryngeal diphtheria, tuberculosis and syphilis",
+            "Differential diagnosis of acute stridor in children: croup vs epiglottitis vs foreign body",
+            "Voice rest and speech therapy"
+          ]
+        },
+        {
+          "dateIso": "2027-01-15",
+          "dateLabel": "15 Jan 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "General toxicology",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Definitions, classification of poisons; routes and factors modifying action",
+            "Diagnosis of poisoning in living and dead",
+            "General principles of treatment: gut decontamination, antidotes, enhanced elimination",
+            "Medico-legal duties of the doctor in poisoning",
+            "Postmortem findings and viscera preservation for chemical analysis",
+            "Laws relating to poisons and narcotics (NDPS Act)"
+          ]
+        },
+        {
+          "dateIso": "2027-01-16",
+          "dateLabel": "16 Jan 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Benign lesions of the larynx and vocal cord paralysis",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Vocal nodules, polyps, Reinke’s oedema, cysts, granuloma, laryngeal papillomatosis (HPV 6 and 11)",
+            "Voice disorders: dysphonia, functional aphonia",
+            "Vocal cord paralysis: causes; recurrent vs superior laryngeal vs vagal lesions",
+            "Cord positions (median, paramedian, intermediate, cadaveric); Semon’s law",
+            "Treatment: voice therapy, medialisation (thyroplasty, injection laryngoplasty), tracheostomy",
+            "Investigations: laryngoscopy, stroboscopy, CT neck and chest"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 12,
+      "label": "Week 12 | 17 Jan 2027 – 23 Jan 2027",
+      "startDate": "2027-01-17",
+      "endDate": "2027-01-23",
+      "days": [
+        {
+          "dateIso": "2027-01-17",
+          "dateLabel": "17 Jan 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 75 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 75,
+          "subtopics": [
+            "Recall Ophthalmology: Retina: anatomy and vascular disorders from memory before reopening notes",
+            "Recall ENT: Anatomy and physiology of the larynx from memory before reopening notes",
+            "Recall PSM: Communicable diseases IV: STIs, HIV/AIDS, surface infections and hospital infections from memory before reopening notes",
+            "Recall ENT: Laryngitis and laryngeal infections from memory before reopening notes",
+            "Recall FMT: General toxicology from memory before reopening notes",
+            "Recall ENT: Benign lesions of the larynx and vocal cord paralysis from memory before reopening notes",
+            "Solve 75 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-01-18",
+          "dateLabel": "18 Jan 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Retinal detachment, diabetic retinopathy and macular disease",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Rhegmatogenous, tractional and exudative detachment: features and surgery",
+            "Diabetic retinopathy: classification (NPDR, PDR), macular oedema, treatment (laser, anti-VEGF, vitrectomy)",
+            "Age-related macular degeneration: dry and wet",
+            "Retinitis pigmentosa; central serous chorioretinopathy",
+            "Retinopathy of prematurity: screening, zones, treatment",
+            "Retinoblastoma: leukocoria, treatment"
+          ]
+        },
+        {
+          "dateIso": "2027-01-19",
+          "dateLabel": "19 Jan 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Carcinoma larynx",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Risk factors and pathology (squamous cell carcinoma)",
+            "Supraglottic, glottic and subglottic tumours: symptoms and spread",
+            "Lymph node involvement by site",
+            "Investigations: laryngoscopy, biopsy, CT/MRI; TNM staging of glottic tumours",
+            "Treatment: radiotherapy vs surgery; partial and total laryngectomy; voice rehabilitation",
+            "Premalignant lesions: leukoplakia, carcinoma in situ"
+          ]
+        },
+        {
+          "dateIso": "2027-01-20",
+          "dateLabel": "20 Jan 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Immunisation, vaccines and cold chain",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Types of vaccines and immunity",
+            "Universal Immunisation Programme schedule in India",
+            "Cold chain: equipment, vaccine vial monitor, shake test",
+            "Adverse events following immunisation",
+            "Vaccines for special situations",
+            "Newer vaccines"
+          ]
+        },
+        {
+          "dateIso": "2027-01-21",
+          "dateLabel": "21 Jan 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Stridor and airway emergencies",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Types of stridor (inspiratory, expiratory, biphasic) and level of obstruction",
+            "Causes in neonates, children and adults: laryngomalacia, subglottic stenosis, laryngeal web, vocal cord paralysis",
+            "Grading of dyspnoea (Jackson’s) and indications for tracheostomy",
+            "Laryngeal trauma and angioedema",
+            "Emergency airway: intubation, cricothyroidotomy (site and membrane), tracheostomy"
+          ]
+        },
+        {
+          "dateIso": "2027-01-22",
+          "dateLabel": "22 Jan 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Corrosives, irritants and metallic poisons",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Corrosive acids and alkalis: sulphuric acid, nitric acid, carbolic acid, oxalic acid",
+            "Irritants: arsenic (acute and chronic), phosphorus, mercury, lead, copper",
+            "Mechanism, clinical features, fatal dose and fatal period",
+            "Treatment and antidotes: BAL, DMSA, EDTA, penicillamine",
+            "Postmortem findings and medico-legal importance",
+            "Acid attack: injuries and legal provisions"
+          ]
+        },
+        {
+          "dateIso": "2027-01-23",
+          "dateLabel": "23 Jan 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Tracheostomy and endoscopies",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Indications and types of tracheostomy (emergency, elective, percutaneous)",
+            "Surgical steps: incision, level (2nd–4th rings), tube types (cuffed, uncuffed, fenestrated, silver)",
+            "Complications: immediate, early and late; tube care",
+            "Cricothyrotomy vs tracheostomy",
+            "Direct and microlaryngoscopy, rigid vs flexible bronchoscopy, oesophagoscopy: uses and complications"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 13,
+      "label": "Week 13 | 24 Jan 2027 – 30 Jan 2027",
+      "startDate": "2027-01-24",
+      "endDate": "2027-01-30",
+      "days": [
+        {
+          "dateIso": "2027-01-24",
+          "dateLabel": "24 Jan 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Monthly checkpoint: mixed test (100 MCQs) and revision of the last four weeks",
+          "isTestDay": true,
+          "testKind": "MONTHLY",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Retinal detachment, diabetic retinopathy and macular disease from memory before reopening notes",
+            "Recall ENT: Carcinoma larynx from memory before reopening notes",
+            "Recall PSM: Immunisation, vaccines and cold chain from memory before reopening notes",
+            "Recall ENT: Stridor and airway emergencies from memory before reopening notes",
+            "Recall FMT: Corrosives, irritants and metallic poisons from memory before reopening notes",
+            "Recall ENT: Tracheostomy and endoscopies from memory before reopening notes",
+            "Revise the error notebook entries of the last four weeks",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-01-25",
+          "dateLabel": "25 Jan 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Optic nerve: neuritis, papilloedema and atrophy",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Anatomy of the optic nerve and its blood supply",
+            "Optic neuritis: causes, features, ONTT, treatment",
+            "Papilloedema: stages and causes; pseudopapilloedema",
+            "Optic atrophy: primary, secondary, consecutive",
+            "Ischaemic optic neuropathy: arteritic and non-arteritic",
+            "Toxic and nutritional optic neuropathy"
+          ]
+        },
+        {
+          "dateIso": "2027-01-26",
+          "dateLabel": "26 Jan 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Oral cavity diseases and head and neck cancers",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Stomatitis, oral ulcers, leukoplakia, erythroplakia, oral submucous fibrosis",
+            "Squamous cell carcinoma of the tongue and buccal mucosa",
+            "Oropharyngeal (HPV-related) cancers; hypopharyngeal cancers",
+            "TNM staging principles; investigations and treatment modalities",
+            "Neck node levels (I–VI) and types of neck dissection",
+            "Carcinoma of unknown primary"
+          ]
+        },
+        {
+          "dateIso": "2027-01-27",
+          "dateLabel": "27 Jan 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Non-communicable diseases and their programmes",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Epidemiology of coronary heart disease, hypertension, stroke",
+            "Diabetes, obesity, metabolic syndrome",
+            "Cancer epidemiology and screening",
+            "Blindness, accidents and injuries",
+            "NPCDCS and related programmes",
+            "Risk factors and prevention"
+          ]
+        },
+        {
+          "dateIso": "2027-01-28",
+          "dateLabel": "28 Jan 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Neck swellings: approach and differential diagnosis",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Approach by triangle, level and site (midline vs lateral)",
+            "Congenital: thyroglossal cyst (Sistrunk’s operation), branchial cyst and fistula, cystic hygroma, dermoid",
+            "Lymph node enlargement: tuberculosis, lymphoma, metastasis; FNAC",
+            "Carotid body tumour: Fontaine’s sign, lyre sign",
+            "Neck node levels and neck dissection types",
+            "Congenital anomalies of the ear, nose and larynx"
+          ]
+        },
+        {
+          "dateIso": "2027-01-29",
+          "dateLabel": "29 Jan 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Organophosphorus, carbamates and pesticide poisoning",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Organophosphates: mechanism, muscarinic, nicotinic and CNS features, intermediate syndrome",
+            "Treatment: atropine, oximes (pralidoxime), supportive care",
+            "Carbamates and organochlorines",
+            "Aluminium phosphide and rodenticides",
+            "Postmortem findings, viscera preservation",
+            "Medico-legal importance"
+          ]
+        },
+        {
+          "dateIso": "2027-01-30",
+          "dateLabel": "30 Jan 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Thyroid and salivary gland disorders",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Solitary thyroid nodule evaluation, FNAC, thyroid malignancies (ENT view)",
+            "Thyroidectomy complications: recurrent laryngeal nerve injury, hypocalcaemia",
+            "Parotid anatomy and facial nerve relation; submandibular gland",
+            "Sialolithiasis, sialadenitis, mumps, Sjögren’s syndrome",
+            "Salivary tumours: pleomorphic adenoma, Warthin’s tumour, mucoepidermoid carcinoma, adenoid cystic carcinoma",
+            "Parotidectomy complications: facial palsy, Frey’s syndrome; ranula and plunging ranula"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 14,
+      "label": "Week 14 | 31 Jan 2027 – 06 Feb 2027",
+      "startDate": "2027-01-31",
+      "endDate": "2027-02-06",
+      "days": [
+        {
+          "dateIso": "2027-01-31",
+          "dateLabel": "31 Jan 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 75 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 75,
+          "subtopics": [
+            "Recall Ophthalmology: Optic nerve: neuritis, papilloedema and atrophy from memory before reopening notes",
+            "Recall ENT: Oral cavity diseases and head and neck cancers from memory before reopening notes",
+            "Recall PSM: Non-communicable diseases and their programmes from memory before reopening notes",
+            "Recall ENT: Neck swellings: approach and differential diagnosis from memory before reopening notes",
+            "Recall FMT: Organophosphorus, carbamates and pesticide poisoning from memory before reopening notes",
+            "Recall ENT: Thyroid and salivary gland disorders from memory before reopening notes",
+            "Solve 75 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-02-01",
+          "dateLabel": "01 Feb 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Visual pathway, visual fields and pupils",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Visual pathway course from retina to occipital cortex",
+            "Field defects by lesion site: optic nerve, chiasma, tract, radiation, cortex",
+            "Pupillary reflexes pathway; Argyll Robertson pupil, Adie’s pupil, relative afferent pupillary defect",
+            "Horner’s syndrome",
+            "Perimetry methods; interpretation of field charts",
+            "Pituitary tumours and chiasmal syndromes"
+          ]
+        },
+        {
+          "dateIso": "2027-02-02",
+          "dateLabel": "02 Feb 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Obstructive sleep apnoea and snoring",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Pathophysiology and risk factors",
+            "Symptoms, Epworth sleepiness scale, polysomnography, apnoea–hypopnoea index grades",
+            "Examination: Mallampati score, Friedman staging",
+            "Treatment: weight loss, CPAP, uvulopalatopharyngoplasty, adenotonsillectomy in children, mandibular advancement devices",
+            "Complications of untreated OSA"
+          ]
+        },
+        {
+          "dateIso": "2027-02-03",
+          "dateLabel": "03 Feb 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "National health programmes",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "NTEP, NVBDCP, NLEP",
+            "NACP, NPCB",
+            "RMNCH+A, JSY, JSSK, Poshan Abhiyaan",
+            "NPHCE, NMHP",
+            "Programme objectives, targets and drugs",
+            "Recent updates"
+          ]
+        },
+        {
+          "dateIso": "2027-02-04",
+          "dateLabel": "04 Feb 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "ENT instruments, clinical examination and imaging",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Clinical examination: otoscopy, anterior and posterior rhinoscopy, indirect laryngoscopy, nasal endoscopy",
+            "Instrument identification and use: Siegle’s speculum, Thudichum’s speculum, Killian’s speculum, Boyle–Davis gag, Tilley’s forceps, Luc’s forceps, Walsham’s forceps",
+            "ENT radiology: X-ray mastoid views, CT temporal bone, MRI internal auditory canal, CT PNS",
+            "Common ENT drugs: ear drops, nasal sprays, decongestants",
+            "Image-based practice on instruments and radiographs"
+          ]
+        },
+        {
+          "dateIso": "2027-02-05",
+          "dateLabel": "05 Feb 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Plant, neurotoxic and drug poisons",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Datura, opium and opiates, cannabis, strychnine, nux vomica",
+            "Oleander, castor, abrus, aconite",
+            "Barbiturates, benzodiazepines, antidepressants: features and treatment",
+            "Clinical features, fatal dose, treatment of each",
+            "Postmortem findings",
+            "Medico-legal aspects"
+          ]
+        },
+        {
+          "dateIso": "2027-02-06",
+          "dateLabel": "06 Feb 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Ear anatomy and physiology: diagrams and flowcharts",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Redraw the tympanic membrane, middle ear walls and the course of the facial nerve from memory",
+            "Revise ossicles, tensor tympani and stapedius, Eustachian tube and mastoid landmarks",
+            "Revise the labyrinth, organ of Corti and the auditory and vestibular pathways",
+            "Solve 25 anatomy MCQs and correct errors"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 15,
+      "label": "Week 15 | 07 Feb 2027 – 13 Feb 2027",
+      "startDate": "2027-02-07",
+      "endDate": "2027-02-13",
+      "days": [
+        {
+          "dateIso": "2027-02-07",
+          "dateLabel": "07 Feb 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 75 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 75,
+          "subtopics": [
+            "Recall Ophthalmology: Visual pathway, visual fields and pupils from memory before reopening notes",
+            "Recall ENT: Obstructive sleep apnoea and snoring from memory before reopening notes",
+            "Recall PSM: National health programmes from memory before reopening notes",
+            "Recall ENT: ENT instruments, clinical examination and imaging from memory before reopening notes",
+            "Recall FMT: Plant, neurotoxic and drug poisons from memory before reopening notes",
+            "Recall ENT: Ear anatomy and physiology: diagrams and flowcharts from memory before reopening notes",
+            "Solve 75 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-02-08",
+          "dateLabel": "08 Feb 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Squint, ocular motility and amblyopia",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Binocular single vision and development; Hering’s and Sherrington’s laws",
+            "Concomitant vs paralytic squint: differentiating features",
+            "Tests: cover test, Hirschberg test, Krimsky test, prism bar",
+            "Ocular motor nerve palsies (III, IV, VI)",
+            "Amblyopia: types and treatment",
+            "Nystagmus; Duane’s retraction syndrome, Brown’s syndrome"
+          ]
+        },
+        {
+          "dateIso": "2027-02-09",
+          "dateLabel": "09 Feb 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Audiology: tuning forks, PTA, impedance, OAE and BERA",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Revise Rinne, Weber, ABC and Schwabach patterns for each type of hearing loss",
+            "Revise audiogram patterns including Carhart’s notch and the noise notch",
+            "Revise tympanogram types A, As, Ad, B, C and acoustic reflex pathway",
+            "Revise BERA waves I–V and uses of OAE",
+            "Solve 25 audiology MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-02-10",
+          "dateLabel": "10 Feb 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Health care delivery, planning and policy",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Primary, secondary and tertiary health care",
+            "Health planning, committees and national health policy",
+            "National Health Mission and Ayushman Bharat",
+            "Health financing and insurance schemes",
+            "Alma-Ata and Astana declarations; primary health care principles",
+            "WHO and international health agencies"
+          ]
+        },
+        {
+          "dateIso": "2027-02-11",
+          "dateLabel": "11 Feb 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Hearing loss and otitis externa",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Revise causes of conductive, sensorineural and mixed hearing loss, ototoxic drugs and sudden SNHL",
+            "Revise furuncle, diffuse otitis externa, otomycosis and malignant otitis externa",
+            "Revise pinna diseases and ear foreign body/wax management",
+            "Solve 25 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-02-12",
+          "dateLabel": "12 Feb 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Snake bite, animal poisons and asphyxiant gases",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Indian snakes: cobra, krait, viper — neurotoxic vs vasculotoxic features",
+            "Snake bite management: antivenom, 20-minute whole blood clotting test",
+            "Scorpion, bee, wasp stings",
+            "Carbon monoxide: features, treatment, postmortem findings",
+            "Cyanide, hydrogen sulphide",
+            "Medico-legal importance"
+          ]
+        },
+        {
+          "dateIso": "2027-02-13",
+          "dateLabel": "13 Feb 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Acute otitis media, otitis media with effusion and CSOM",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Revise stages of ASOM and complications",
+            "Revise OME, grommets and adhesive otitis media",
+            "Revise safe vs unsafe CSOM table, perforation types and tympanoplasty types",
+            "Solve 25 MCQs"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 16,
+      "label": "Week 16 | 14 Feb 2027 – 20 Feb 2027",
+      "startDate": "2027-02-14",
+      "endDate": "2027-02-20",
+      "days": [
+        {
+          "dateIso": "2027-02-14",
+          "dateLabel": "14 Feb 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 75 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 75,
+          "subtopics": [
+            "Recall Ophthalmology: Squint, ocular motility and amblyopia from memory before reopening notes",
+            "Recall ENT: Audiology: tuning forks, PTA, impedance, OAE and BERA from memory before reopening notes",
+            "Recall PSM: Health care delivery, planning and policy from memory before reopening notes",
+            "Recall ENT: Hearing loss and otitis externa from memory before reopening notes",
+            "Recall FMT: Snake bite, animal poisons and asphyxiant gases from memory before reopening notes",
+            "Recall ENT: Acute otitis media, otitis media with effusion and CSOM from memory before reopening notes",
+            "Solve 75 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-02-15",
+          "dateLabel": "15 Feb 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Lens disorders and ocular trauma",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Subluxation and dislocation of the lens: Marfan’s, homocystinuria",
+            "Blunt trauma: hyphaema, angle recession, commotio retinae, traumatic cataract",
+            "Penetrating injury and intraocular foreign body: investigations (CT, B-scan)",
+            "Chemical burns: acid vs alkali, emergency management",
+            "Orbital blow-out fracture",
+            "Siderosis and chalcosis"
+          ]
+        },
+        {
+          "dateIso": "2027-02-16",
+          "dateLabel": "16 Feb 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Cholesteatoma and complications of CSOM",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Revise theories of cholesteatoma and sites of bone erosion",
+            "Revise extracranial and intracranial complications with eponyms (Bezold, Citelli, Luc, Gradenigo)",
+            "Revise lateral sinus thrombosis signs and fistula test",
+            "Revise indications and types of mastoidectomy",
+            "Solve 25 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-02-17",
+          "dateLabel": "17 Feb 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Nutrition and nutritional programmes",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Nutrients: protein, carbohydrates, fat, vitamins, minerals",
+            "Nutritional deficiencies: PEM, vitamin A, iron, iodine, vitamin D",
+            "Assessment of nutritional status",
+            "Balanced diet and recommended dietary allowances",
+            "Food fortification and adulteration",
+            "National nutrition programmes"
+          ]
+        },
+        {
+          "dateIso": "2027-02-18",
+          "dateLabel": "18 Feb 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Otosclerosis, vertigo and facial palsy",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Revise otosclerosis features, tests and stapedotomy",
+            "Revise BPPV manoeuvres, Ménière’s disease treatment and vestibular neuronitis",
+            "Revise facial nerve course, topognostic tests, Bell’s palsy and Ramsay Hunt syndrome",
+            "Solve 25 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-02-19",
+          "dateLabel": "19 Feb 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Alcohol, drug dependence and substance abuse",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Ethyl alcohol: absorption, blood alcohol, acute intoxication, chronic effects",
+            "Methyl alcohol poisoning: features, treatment",
+            "Medico-legal aspects of drunkenness; drunk-driving laws",
+            "Drug dependence: cocaine, amphetamines, LSD, ecstasy",
+            "Withdrawal syndrome and management",
+            "NDPS Act and punishment"
+          ]
+        },
+        {
+          "dateIso": "2027-02-20",
+          "dateLabel": "20 Feb 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Ear trauma, tumours, tinnitus and implants",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 40,
+          "subtopics": [
+            "Revise temporal bone fractures (longitudinal vs transverse)",
+            "Revise glomus tumours and acoustic neuroma",
+            "Revise tinnitus work-up, hearing aids and cochlear implant candidacy",
+            "Solve 40 ear MCQs"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 17,
+      "label": "Week 17 | 21 Feb 2027 – 27 Feb 2027",
+      "startDate": "2027-02-21",
+      "endDate": "2027-02-27",
+      "days": [
+        {
+          "dateIso": "2027-02-21",
+          "dateLabel": "21 Feb 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Monthly checkpoint: mixed test (100 MCQs) and revision of the last four weeks",
+          "isTestDay": true,
+          "testKind": "MONTHLY",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Lens disorders and ocular trauma from memory before reopening notes",
+            "Recall ENT: Cholesteatoma and complications of CSOM from memory before reopening notes",
+            "Recall PSM: Nutrition and nutritional programmes from memory before reopening notes",
+            "Recall ENT: Otosclerosis, vertigo and facial palsy from memory before reopening notes",
+            "Recall FMT: Alcohol, drug dependence and substance abuse from memory before reopening notes",
+            "Recall ENT: Ear trauma, tumours, tinnitus and implants from memory before reopening notes",
+            "Revise the error notebook entries of the last four weeks",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-02-22",
+          "dateLabel": "22 Feb 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Eyelids, lacrimal system and orbit",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Eyelid disorders: stye, chalazion, blepharitis, ptosis (types and surgery), entropion, ectropion, trichiasis",
+            "Lacrimal system anatomy; dacryocystitis, congenital nasolacrimal duct obstruction, DCR",
+            "Orbital cellulitis and cavernous sinus thrombosis",
+            "Proptosis: causes, exophthalmometry",
+            "Thyroid eye disease: signs and management",
+            "Orbital tumours: haemangioma, pseudotumour, optic nerve glioma"
+          ]
+        },
+        {
+          "dateIso": "2027-02-23",
+          "dateLabel": "23 Feb 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Ear: images and clinical cases",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Practise otoscopic images: retracted drum, bulging drum, attic perforation, cholesteatoma, tympanosclerosis",
+            "Interpret audiograms and tympanograms",
+            "Interpret HRCT temporal bone and MRI IAC images",
+            "Solve clinical vignettes on ear emergencies"
+          ]
+        },
+        {
+          "dateIso": "2027-02-24",
+          "dateLabel": "24 Feb 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Demography and vital statistics",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Demographic cycle and population pyramids",
+            "Census and vital registration",
+            "Fertility indicators: CBR, GFR, TFR, NRR",
+            "Sex ratio, dependency ratio",
+            "Population policy and growth",
+            "Numerical problems"
+          ]
+        },
+        {
+          "dateIso": "2027-02-25",
+          "dateLabel": "25 Feb 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Ear: MCQs and previous-year questions",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 60,
+          "subtopics": [
+            "Solve 60 previous-year ear MCQs under timed conditions",
+            "Explain why every distractor is wrong",
+            "Update the error notebook and mark weak ear topics"
+          ]
+        },
+        {
+          "dateIso": "2027-02-26",
+          "dateLabel": "26 Feb 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Sexual offences I: rape and medico-legal examination",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Legal definitions: rape (IPC 375–BNS equivalent), consent, age of consent",
+            "Medico-legal examination of the victim: history, injuries, collection of evidence",
+            "Examination of the accused; potency tests",
+            "Semen, spermatozoa, seminal stains: tests",
+            "Medical certificate, report and court procedure",
+            "POCSO Act: key provisions"
+          ]
+        },
+        {
+          "dateIso": "2027-02-27",
+          "dateLabel": "27 Feb 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Nose anatomy, physiology and epistaxis",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Redraw lateral nasal wall, septal blood supply and Little’s area",
+            "Revise sinus drainage and the osteomeatal complex",
+            "Revise epistaxis causes, packing and arterial ligation steps",
+            "Solve 25 MCQs"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 18,
+      "label": "Week 18 | 28 Feb 2027 – 06 Mar 2027",
+      "startDate": "2027-02-28",
+      "endDate": "2027-03-06",
+      "days": [
+        {
+          "dateIso": "2027-02-28",
+          "dateLabel": "28 Feb 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 100 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Eyelids, lacrimal system and orbit from memory before reopening notes",
+            "Recall ENT: Ear: images and clinical cases from memory before reopening notes",
+            "Recall PSM: Demography and vital statistics from memory before reopening notes",
+            "Recall ENT: Ear: MCQs and previous-year questions from memory before reopening notes",
+            "Recall FMT: Sexual offences I: rape and medico-legal examination from memory before reopening notes",
+            "Recall ENT: Nose anatomy, physiology and epistaxis from memory before reopening notes",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-03-01",
+          "dateLabel": "01 Mar 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Ocular emergencies, tumours and systemic associations",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Sudden painless vision loss: causes and approach",
+            "Painful red eye: differential diagnosis (acute angle closure, keratitis, uveitis)",
+            "Endophthalmitis: features and treatment",
+            "Ocular tumours: retinoblastoma, choroidal melanoma, conjunctival tumours",
+            "Systemic diseases with eye manifestations: diabetes, hypertension, HIV (CMV retinitis), sarcoidosis",
+            "Ocular manifestations of vitamin A deficiency and other nutritional deficiencies"
+          ]
+        },
+        {
+          "dateIso": "2027-03-02",
+          "dateLabel": "02 Mar 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Rhinitis, granulomas and sinusitis",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Revise allergic rhinitis, ARIA classification and immunotherapy",
+            "Revise atrophic rhinitis, rhinoscleroma, rhinosporidiosis and GPA",
+            "Revise acute and chronic sinusitis, FESS indications",
+            "Solve 25 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-03-03",
+          "dateLabel": "03 Mar 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Family planning and contraception",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Eligible couple, couple protection rate, Pearl index",
+            "Natural, barrier, hormonal, intrauterine methods",
+            "Permanent methods: vasectomy, tubectomy",
+            "Emergency contraception, MTP Act",
+            "National family planning programme",
+            "Contraception MCQs and numericals"
+          ]
+        },
+        {
+          "dateIso": "2027-03-04",
+          "dateLabel": "04 Mar 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Sinusitis complications, polyps, DNS and nasal tumours",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Revise Chandler’s classification and intracranial complications",
+            "Revise ethmoidal vs antrochoanal polyp and Samter’s triad",
+            "Revise septal haematoma, DNS surgery and septal perforation",
+            "Revise inverted papilloma and carcinoma maxilla",
+            "Solve 25 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-03-05",
+          "dateLabel": "05 Mar 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Sexual offences II: unnatural offences, virginity, pregnancy and abortion",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Sodomy, buggery, bestiality, tribadism, sexual perversions",
+            "Virginity, defloration, pregnancy and delivery: signs",
+            "Legitimacy, impotence, sterility, sterilisation, artificial insemination",
+            "Abortion: MTP Act, criminal abortion, complications",
+            "Hymen types and medico-legal significance",
+            "Declaration of sex and intersex states"
+          ]
+        },
+        {
+          "dateIso": "2027-03-06",
+          "dateLabel": "06 Mar 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Nasopharynx, nasal trauma and CSF rhinorrhoea",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Revise adenoids, juvenile angiofibroma and nasopharyngeal carcinoma",
+            "Revise nasal fractures and timing of reduction",
+            "Revise CSF rhinorrhoea diagnosis and management",
+            "Revise choanal atresia"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 19,
+      "label": "Week 19 | 07 Mar 2027 – 13 Mar 2027",
+      "startDate": "2027-03-07",
+      "endDate": "2027-03-13",
+      "days": [
+        {
+          "dateIso": "2027-03-07",
+          "dateLabel": "07 Mar 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 100 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Ocular emergencies, tumours and systemic associations from memory before reopening notes",
+            "Recall ENT: Rhinitis, granulomas and sinusitis from memory before reopening notes",
+            "Recall PSM: Family planning and contraception from memory before reopening notes",
+            "Recall ENT: Sinusitis complications, polyps, DNS and nasal tumours from memory before reopening notes",
+            "Recall FMT: Sexual offences II: unnatural offences, virginity, pregnancy and abortion from memory before reopening notes",
+            "Recall ENT: Nasopharynx, nasal trauma and CSF rhinorrhoea from memory before reopening notes",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-03-08",
+          "dateLabel": "08 Mar 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Ocular pharmacology and community ophthalmology",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Mydriatics and cycloplegics, miotics, anti-glaucoma drugs, steroids and NSAIDs, anti-VEGF agents",
+            "Complications of topical drugs",
+            "Magnitude and causes of blindness; definitions of blindness",
+            "National Programme for Control of Blindness and Visual Impairment",
+            "Vitamin A prophylaxis schedule; trachoma control; eye donation and eye banking",
+            "School eye screening and vision centres"
+          ]
+        },
+        {
+          "dateIso": "2027-03-09",
+          "dateLabel": "09 Mar 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Nose: endoscopy images, CT PNS and clinical cases",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Identify endoscopic findings: polyps, septal spur, middle meatal pus",
+            "Interpret CT PNS: opacification, bony erosion, orbital extension",
+            "Practise clinical vignettes: unilateral nasal obstruction, recurrent epistaxis in a teenager"
+          ]
+        },
+        {
+          "dateIso": "2027-03-10",
+          "dateLabel": "10 Mar 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Preventive obstetrics and maternal health",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Antenatal care, risk approach, high-risk pregnancy",
+            "Intranatal and postnatal care",
+            "Maternal mortality ratio and its determinants",
+            "Maternal health programmes (JSY, PMSMA)",
+            "Family welfare and MTP",
+            "Safe motherhood"
+          ]
+        },
+        {
+          "dateIso": "2027-03-11",
+          "dateLabel": "11 Mar 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Nose: MCQs and previous-year questions",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 60,
+          "subtopics": [
+            "Solve 60 previous-year nose and sinus MCQs under timed conditions",
+            "Explain why every distractor is wrong",
+            "Update the error notebook and mark weak nose topics"
+          ]
+        },
+        {
+          "dateIso": "2027-03-12",
+          "dateLabel": "12 Mar 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Infanticide, child abuse and battered baby syndrome",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Infanticide: live birth, stillbirth, viability, causes of death",
+            "Hydrostatic test, Ploucquet’s test, Wredin’s test",
+            "Battered baby syndrome (Caffey’s syndrome), shaken baby syndrome",
+            "Sudden infant death syndrome",
+            "Child abuse and neglect: legal provisions",
+            "Medico-legal importance"
+          ]
+        },
+        {
+          "dateIso": "2027-03-13",
+          "dateLabel": "13 Mar 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Pharynx: tonsils, abscesses and tumours",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Revise Waldeyer’s ring, tonsil blood supply and tonsillectomy complications",
+            "Revise peritonsillar, parapharyngeal and retropharyngeal abscesses",
+            "Revise pharyngeal pouch, post-cricoid carcinoma and Plummer–Vinson syndrome",
+            "Solve 25 MCQs"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 20,
+      "label": "Week 20 | 14 Mar 2027 – 20 Mar 2027",
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-20",
+      "days": [
+        {
+          "dateIso": "2027-03-14",
+          "dateLabel": "14 Mar 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 100 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Ocular pharmacology and community ophthalmology from memory before reopening notes",
+            "Recall ENT: Nose: endoscopy images, CT PNS and clinical cases from memory before reopening notes",
+            "Recall PSM: Preventive obstetrics and maternal health from memory before reopening notes",
+            "Recall ENT: Nose: MCQs and previous-year questions from memory before reopening notes",
+            "Recall FMT: Infanticide, child abuse and battered baby syndrome from memory before reopening notes",
+            "Recall ENT: Pharynx: tonsils, abscesses and tumours from memory before reopening notes",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-03-15",
+          "dateLabel": "15 Mar 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Ophthalmic investigations, instruments and image identification",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Slit lamp biomicroscopy, direct and indirect ophthalmoscopy, retinoscopy",
+            "Keratometry, A-scan and B-scan ultrasonography, specular microscopy",
+            "OCT, fundus photography, fluorescein angiography, visual evoked potentials",
+            "Surgical instruments and lasers (YAG, argon, excimer)",
+            "Image-based practice: fundus photographs, slit-lamp pictures, field charts"
+          ]
+        },
+        {
+          "dateIso": "2027-03-16",
+          "dateLabel": "16 Mar 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Pharynx and foreign bodies: images, X-rays and barium swallow",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Interpret lateral neck X-rays: prevertebral soft tissue widening, foreign bodies",
+            "Interpret barium swallow: pharyngeal pouch, achalasia, carcinoma",
+            "Revise foreign body management in ear, nose, airway and oesophagus"
+          ]
+        },
+        {
+          "dateIso": "2027-03-17",
+          "dateLabel": "17 Mar 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Preventive paediatrics and child health",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Growth monitoring and developmental milestones",
+            "IMNCI and integrated management of childhood illness",
+            "Neonatal care, infant mortality rate and its determinants",
+            "Breastfeeding and complementary feeding",
+            "Child health programmes: RBSK, school health",
+            "Adolescent health"
+          ]
+        },
+        {
+          "dateIso": "2027-03-18",
+          "dateLabel": "18 Mar 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Larynx: anatomy, infections, benign lesions and vocal cord palsy",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Redraw laryngeal nerve supply and muscles with actions",
+            "Revise epiglottitis vs croup vs foreign body",
+            "Revise nodules, polyps, Reinke’s oedema and papillomatosis",
+            "Revise cord positions and treatment of palsy",
+            "Solve 25 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-03-19",
+          "dateLabel": "19 Mar 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Medical jurisprudence: consent, secrecy and legal duties",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Medical Council/NMC code of conduct; registration of doctors",
+            "Consent: types, informed consent, consent in minors and emergencies",
+            "Professional secrecy and privileged communication",
+            "Compulsory notification and legal duties of the doctor",
+            "Euthanasia and advance directives; organ transplantation law (THOA)",
+            "Dying declaration"
+          ]
+        },
+        {
+          "dateIso": "2027-03-20",
+          "dateLabel": "20 Mar 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Larynx: carcinoma, stridor and tracheostomy",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Revise supraglottic vs glottic vs subglottic carcinoma and treatment choices",
+            "Revise causes of stridor by age",
+            "Revise tracheostomy steps, tubes and complications",
+            "Solve 25 MCQs"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 21,
+      "label": "Week 21 | 21 Mar 2027 – 27 Mar 2027",
+      "startDate": "2027-03-21",
+      "endDate": "2027-03-27",
+      "days": [
+        {
+          "dateIso": "2027-03-21",
+          "dateLabel": "21 Mar 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Monthly checkpoint: mixed test (100 MCQs) and revision of the last four weeks",
+          "isTestDay": true,
+          "testKind": "MONTHLY",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Ophthalmic investigations, instruments and image identification from memory before reopening notes",
+            "Recall ENT: Pharynx and foreign bodies: images, X-rays and barium swallow from memory before reopening notes",
+            "Recall PSM: Preventive paediatrics and child health from memory before reopening notes",
+            "Recall ENT: Larynx: anatomy, infections, benign lesions and vocal cord palsy from memory before reopening notes",
+            "Recall FMT: Medical jurisprudence: consent, secrecy and legal duties from memory before reopening notes",
+            "Recall ENT: Larynx: carcinoma, stridor and tracheostomy from memory before reopening notes",
+            "Revise the error notebook entries of the last four weeks",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-03-22",
+          "dateLabel": "22 Mar 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Ophthalmology revision I: anatomy, optics, refraction and cataract",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 30,
+          "subtopics": [
+            "Redraw the eyeball section and the angle of the anterior chamber",
+            "Revise refractive errors, lens power and spectacle correction",
+            "Revise cataract types, special signs, surgery and complications",
+            "Solve 30 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-03-23",
+          "dateLabel": "23 Mar 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Larynx: laryngoscopy images and clinical cases",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Identify laryngoscopic images: nodules, papilloma, cord paralysis, carcinoma",
+            "Practise clinical vignettes: hoarseness in a smoker, stridor in a child",
+            "Revise indications for microlaryngoscopy and bronchoscopy"
+          ]
+        },
+        {
+          "dateIso": "2027-03-24",
+          "dateLabel": "24 Mar 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Environmental health I: water, air, ventilation and lighting",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Sources and purification of water; chlorination, residual chlorine",
+            "Water quality standards; waterborne diseases",
+            "Air pollution and indoor air pollution; ventilation",
+            "Lighting, noise, radiation",
+            "Climate change and health",
+            "Numerical problems on water treatment"
+          ]
+        },
+        {
+          "dateIso": "2027-03-25",
+          "dateLabel": "25 Mar 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "Throat and larynx: MCQs and previous-year questions",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 60,
+          "subtopics": [
+            "Solve 60 previous-year pharynx and larynx MCQs under timed conditions",
+            "Explain why every distractor is wrong",
+            "Update the error notebook and mark weak throat topics"
+          ]
+        },
+        {
+          "dateIso": "2027-03-26",
+          "dateLabel": "26 Mar 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Medical negligence and consumer protection",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Civil vs criminal negligence; res ipsa loquitur; vicarious liability",
+            "Four Ds: duty, dereliction, direct causation, damage",
+            "Contributory negligence; therapeutic misadventure",
+            "Consumer Protection Act and medical services",
+            "Landmark principles: Bolam test, Jacob Mathew case",
+            "Defences and precautions against negligence"
+          ]
+        },
+        {
+          "dateIso": "2027-03-27",
+          "dateLabel": "27 Mar 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "Head and neck: neck spaces, swellings, thyroid and salivary glands",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 25,
+          "subtopics": [
+            "Revise fascial spaces and deep neck infections",
+            "Revise thyroglossal cyst, branchial cyst, cystic hygroma and carotid body tumour",
+            "Revise salivary tumours and parotidectomy complications",
+            "Solve 25 MCQs"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 22,
+      "label": "Week 22 | 28 Mar 2027 – 03 Apr 2027",
+      "startDate": "2027-03-28",
+      "endDate": "2027-04-03",
+      "days": [
+        {
+          "dateIso": "2027-03-28",
+          "dateLabel": "28 Mar 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 100 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Ophthalmology revision I: anatomy, optics, refraction and cataract from memory before reopening notes",
+            "Recall ENT: Larynx: laryngoscopy images and clinical cases from memory before reopening notes",
+            "Recall PSM: Environmental health I: water, air, ventilation and lighting from memory before reopening notes",
+            "Recall ENT: Throat and larynx: MCQs and previous-year questions from memory before reopening notes",
+            "Recall FMT: Medical negligence and consumer protection from memory before reopening notes",
+            "Recall ENT: Head and neck: neck spaces, swellings, thyroid and salivary glands from memory before reopening notes",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-03-29",
+          "dateLabel": "29 Mar 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Ophthalmology revision II: glaucoma, conjunctiva, cornea and uvea",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 30,
+          "subtopics": [
+            "Revise aqueous dynamics, glaucoma types and drug classes",
+            "Revise trachoma, vernal conjunctivitis, keratitis and keratoconus",
+            "Revise uveitis classification and complications",
+            "Solve 30 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-03-30",
+          "dateLabel": "30 Mar 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "Head and neck cancers and obstructive sleep apnoea",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 40,
+          "subtopics": [
+            "Revise oral cavity cancer, neck node levels and neck dissection types",
+            "Revise OSA diagnosis and treatment",
+            "Solve 40 MCQs on head and neck oncology"
+          ]
+        },
+        {
+          "dateIso": "2027-03-31",
+          "dateLabel": "31 Mar 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Environmental health II: waste, housing, entomology and disaster",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Solid waste, excreta disposal, sewage treatment",
+            "Biomedical waste management rules",
+            "Housing standards and overcrowding",
+            "Medical entomology: mosquitoes, flies, lice, mites",
+            "Insecticides and vector control",
+            "Disaster management cycle"
+          ]
+        },
+        {
+          "dateIso": "2027-04-01",
+          "dateLabel": "01 Apr 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "ENT instruments, procedures and drugs: rapid revision",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Identify 30 ENT instruments with their uses",
+            "Revise procedures: myringotomy, antral lavage, Epley manoeuvre, tracheostomy steps",
+            "Revise common ENT drugs and doses"
+          ]
+        },
+        {
+          "dateIso": "2027-04-02",
+          "dateLabel": "02 Apr 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "Medical ethics, professional misconduct and forensic psychiatry",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Principles: autonomy, beneficence, non-maleficence, justice",
+            "Professional misconduct and penalties by NMC",
+            "Forensic psychiatry: mental illness, delusion, hallucination, illusion",
+            "Criminal responsibility: M’Naghten rule; testamentary capacity",
+            "Mental Healthcare Act: key provisions",
+            "Fitness to stand trial and civil responsibility"
+          ]
+        },
+        {
+          "dateIso": "2027-04-03",
+          "dateLabel": "03 Apr 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "ENT high-yield tables: eponyms, signs, triads and classifications",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Compile a one-page list of eponymous signs in ENT",
+            "Revise triads and classifications (Chandler, House–Brackmann, Jackson, Fisch)",
+            "Revise comparison tables: safe vs unsafe CSOM, ethmoidal vs antrochoanal polyp, croup vs epiglottitis"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 23,
+      "label": "Week 23 | 04 Apr 2027 – 10 Apr 2027",
+      "startDate": "2027-04-04",
+      "endDate": "2027-04-10",
+      "days": [
+        {
+          "dateIso": "2027-04-04",
+          "dateLabel": "04 Apr 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 100 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Ophthalmology revision II: glaucoma, conjunctiva, cornea and uvea from memory before reopening notes",
+            "Recall ENT: Head and neck cancers and obstructive sleep apnoea from memory before reopening notes",
+            "Recall PSM: Environmental health II: waste, housing, entomology and disaster from memory before reopening notes",
+            "Recall ENT: ENT instruments, procedures and drugs: rapid revision from memory before reopening notes",
+            "Recall FMT: Medical ethics, professional misconduct and forensic psychiatry from memory before reopening notes",
+            "Recall ENT: ENT high-yield tables: eponyms, signs, triads and classifications from memory before reopening notes",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-04-05",
+          "dateLabel": "05 Apr 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Ophthalmology revision III: retina, optic nerve, visual fields and squint",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 30,
+          "subtopics": [
+            "Revise diabetic retinopathy, retinal detachment, vascular occlusions and ROP",
+            "Revise papilloedema vs optic neuritis, field defects and pupil lesions",
+            "Revise squint tests and cranial nerve palsies",
+            "Solve 30 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-04-06",
+          "dateLabel": "06 Apr 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "ENT complete revision: ear",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 40,
+          "subtopics": [
+            "Revise your condensed ear notes end-to-end",
+            "Draw flowcharts for hearing loss work-up and CSOM management",
+            "Solve 40 mixed ear MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-04-07",
+          "dateLabel": "07 Apr 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Occupational health, geriatrics and mental health",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Occupational diseases: pneumoconiosis, lead, noise-induced hearing loss",
+            "ESI Act and Factories Act",
+            "Ergonomics and prevention of occupational hazards",
+            "Geriatrics: problems and national programmes",
+            "Mental health: epidemiology, programmes and Mental Healthcare Act",
+            "Genetics and health in brief"
+          ]
+        },
+        {
+          "dateIso": "2027-04-08",
+          "dateLabel": "08 Apr 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "ENT complete revision: nose and nasopharynx",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 40,
+          "subtopics": [
+            "Revise your condensed nose and nasopharynx notes end-to-end",
+            "Draw flowcharts for epistaxis management and sinusitis work-up",
+            "Solve 40 mixed nose MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-04-09",
+          "dateLabel": "09 Apr 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "FMT revision I: legal procedures, identification, death, autopsy, injuries and asphyxia",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 30,
+          "subtopics": [
+            "Revise courts, inquest, witness and dying declaration",
+            "Revise age estimation tables and postmortem changes",
+            "Revise injury types, firearm range findings and asphyxial deaths",
+            "Solve 30 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-04-10",
+          "dateLabel": "10 Apr 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "ENT complete revision: throat, larynx, head and neck",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 40,
+          "subtopics": [
+            "Revise condensed notes on pharynx, larynx and head and neck",
+            "Draw flowcharts for stridor approach and neck swelling work-up",
+            "Solve 40 mixed MCQs"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 24,
+      "label": "Week 24 | 11 Apr 2027 – 17 Apr 2027",
+      "startDate": "2027-04-11",
+      "endDate": "2027-04-17",
+      "days": [
+        {
+          "dateIso": "2027-04-11",
+          "dateLabel": "11 Apr 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 100 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Ophthalmology revision III: retina, optic nerve, visual fields and squint from memory before reopening notes",
+            "Recall ENT: ENT complete revision: ear from memory before reopening notes",
+            "Recall PSM: Occupational health, geriatrics and mental health from memory before reopening notes",
+            "Recall ENT: ENT complete revision: nose and nasopharynx from memory before reopening notes",
+            "Recall FMT: FMT revision I: legal procedures, identification, death, autopsy, injuries and asphyxia from memory before reopening notes",
+            "Recall ENT: ENT complete revision: throat, larynx, head and neck from memory before reopening notes",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-04-12",
+          "dateLabel": "12 Apr 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Ophthalmology revision IV: lids, orbit, trauma, emergencies and community ophthalmology",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 30,
+          "subtopics": [
+            "Revise lid, lacrimal and orbital disorders",
+            "Revise ocular trauma, chemical burns and emergencies",
+            "Revise blindness definitions, vitamin A prophylaxis and national programme",
+            "Solve 30 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-04-13",
+          "dateLabel": "13 Apr 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "ENT weak-topic repair 1",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 30,
+          "subtopics": [
+            "Re-read your three weakest ENT topics from the error notebook",
+            "Rewrite each as a one-page summary",
+            "Solve 30 MCQs only on those topics"
+          ]
+        },
+        {
+          "dateIso": "2027-04-14",
+          "dateLabel": "14 Apr 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "Health education, communication, sociology and ethics",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Health education: aims, methods, communication models",
+            "Social sciences: family, culture, social change",
+            "Medical sociology and behaviour change models",
+            "Health information systems",
+            "Ethics in public health research",
+            "Evidence-based medicine basics"
+          ]
+        },
+        {
+          "dateIso": "2027-04-15",
+          "dateLabel": "15 Apr 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "ENT previous-year questions: set 1 (ear and nose)",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 60,
+          "subtopics": [
+            "Solve 60 previous-year ear and nose questions in one sitting",
+            "Mark guessed answers and verify each from the textbook",
+            "Record new errors in the notebook"
+          ]
+        },
+        {
+          "dateIso": "2027-04-16",
+          "dateLabel": "16 Apr 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "FMT revision II: toxicology",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 30,
+          "subtopics": [
+            "Revise antidotes and treatment for each poison",
+            "Revise features, fatal dose and fatal period tables",
+            "Revise snake bite, alcohol and gas poisoning",
+            "Solve 30 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-04-17",
+          "dateLabel": "17 Apr 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "ENT previous-year questions: set 2 (throat, larynx, head and neck)",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 60,
+          "subtopics": [
+            "Solve 60 previous-year throat, larynx and head and neck questions in one sitting",
+            "Mark guessed answers and verify each from the textbook",
+            "Record new errors in the notebook"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 25,
+      "label": "Week 25 | 18 Apr 2027 – 24 Apr 2027",
+      "startDate": "2027-04-18",
+      "endDate": "2027-04-24",
+      "days": [
+        {
+          "dateIso": "2027-04-18",
+          "dateLabel": "18 Apr 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Monthly checkpoint: mixed test (100 MCQs) and revision of the last four weeks",
+          "isTestDay": true,
+          "testKind": "MONTHLY",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Ophthalmology revision IV: lids, orbit, trauma, emergencies and community ophthalmology from memory before reopening notes",
+            "Recall ENT: ENT weak-topic repair 1 from memory before reopening notes",
+            "Recall PSM: Health education, communication, sociology and ethics from memory before reopening notes",
+            "Recall ENT: ENT previous-year questions: set 1 (ear and nose) from memory before reopening notes",
+            "Recall FMT: FMT revision II: toxicology from memory before reopening notes",
+            "Recall ENT: ENT previous-year questions: set 2 (throat, larynx, head and neck) from memory before reopening notes",
+            "Revise the error notebook entries of the last four weeks",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-04-19",
+          "dateLabel": "19 Apr 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Ophthalmology: image-based questions and previous-year questions",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 60,
+          "subtopics": [
+            "Practise fundus, slit-lamp and field chart images",
+            "Solve 60 previous-year ophthalmology questions",
+            "Update the error notebook"
+          ]
+        },
+        {
+          "dateIso": "2027-04-20",
+          "dateLabel": "20 Apr 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "ENT",
+          "mainTopic": "ENT grand-test review: ear",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Review the ear section of the latest grand test",
+            "Re-solve every incorrect and guessed question",
+            "Revise the related topics once"
+          ]
+        },
+        {
+          "dateIso": "2027-04-21",
+          "dateLabel": "21 Apr 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "PSM revision: formulas, numericals, programmes and key facts",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 30,
+          "subtopics": [
+            "Revise formulas for rates, indicators, relative risk, odds ratio and screening tests",
+            "Practise numericals on biostatistics and demography",
+            "Revise national programmes, targets, schedules and drugs",
+            "Solve 30 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-04-22",
+          "dateLabel": "22 Apr 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "ENT grand-test review: nose, throat, larynx and head and neck",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Review the remaining ENT sections of the latest grand test",
+            "Re-solve every incorrect and guessed question",
+            "Revise the related topics once"
+          ]
+        },
+        {
+          "dateIso": "2027-04-23",
+          "dateLabel": "23 Apr 2027",
+          "dayOfWeek": "Friday",
+          "subject": "FMT",
+          "mainTopic": "FMT revision III: sexual offences, infanticide, jurisprudence and ethics",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 30,
+          "subtopics": [
+            "Revise legal sections and procedures (IPC–BNS)",
+            "Revise infanticide tests and abortion law",
+            "Revise consent, negligence, NMC code of conduct and forensic psychiatry",
+            "Solve 30 MCQs"
+          ]
+        },
+        {
+          "dateIso": "2027-04-24",
+          "dateLabel": "24 Apr 2027",
+          "dayOfWeek": "Saturday",
+          "subject": "ENT",
+          "mainTopic": "ENT final revision: high-yield one-liners",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 0,
+          "subtopics": [
+            "Revise one-liners for ear, nose, throat, larynx and head and neck",
+            "Revise signs, tests and eponyms",
+            "Revise instruments and images one last time"
+          ]
+        }
+      ]
+    },
+    {
+      "weekNumber": 26,
+      "label": "Week 26 | 25 Apr 2027 – 30 Apr 2027",
+      "startDate": "2027-04-25",
+      "endDate": "2027-04-30",
+      "days": [
+        {
+          "dateIso": "2027-04-25",
+          "dateLabel": "25 Apr 2027",
+          "dayOfWeek": "Sunday",
+          "subject": "Revision + test",
+          "mainTopic": "Weekly revision of last week’s six sessions; 100 topic-wise MCQs",
+          "isTestDay": true,
+          "testKind": "WEEKEND",
+          "plannedMcqs": 100,
+          "subtopics": [
+            "Recall Ophthalmology: Ophthalmology: image-based questions and previous-year questions from memory before reopening notes",
+            "Recall ENT: ENT grand-test review: ear from memory before reopening notes",
+            "Recall PSM: PSM revision: formulas, numericals, programmes and key facts from memory before reopening notes",
+            "Recall ENT: ENT grand-test review: nose, throat, larynx and head and neck from memory before reopening notes",
+            "Recall FMT: FMT revision III: sexual offences, infanticide, jurisprudence and ethics from memory before reopening notes",
+            "Recall ENT: ENT final revision: high-yield one-liners from memory before reopening notes",
+            "Solve 100 MCQs on last week’s topics; include clinical and image-based questions",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "List weak areas for this week’s recall and the next monthly checkpoint"
+          ]
+        },
+        {
+          "dateIso": "2027-04-26",
+          "dateLabel": "26 Apr 2027",
+          "dayOfWeek": "Monday",
+          "subject": "Ophthalmology",
+          "mainTopic": "Ophthalmology grand test and review",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 60,
+          "subtopics": [
+            "Take a timed 60-question ophthalmology test",
+            "Analyse every error and guess",
+            "Revise one-liners for the final week"
+          ]
+        },
+        {
+          "dateIso": "2027-04-27",
+          "dateLabel": "27 Apr 2027",
+          "dayOfWeek": "Tuesday",
+          "subject": "FMT",
+          "mainTopic": "FMT previous-year questions and final high-yield facts",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 60,
+          "subtopics": [
+            "Solve 60 previous-year FMT questions",
+            "Revise the toxicology and injury tables one last time",
+            "Update the error notebook"
+          ]
+        },
+        {
+          "dateIso": "2027-04-28",
+          "dateLabel": "28 Apr 2027",
+          "dayOfWeek": "Wednesday",
+          "subject": "PSM",
+          "mainTopic": "PSM previous-year questions and final high-yield facts",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 60,
+          "subtopics": [
+            "Solve 60 previous-year PSM questions",
+            "Revise epidemiology, communicable disease and immunisation tables",
+            "Update the error notebook"
+          ]
+        },
+        {
+          "dateIso": "2027-04-29",
+          "dateLabel": "29 Apr 2027",
+          "dayOfWeek": "Thursday",
+          "subject": "ENT",
+          "mainTopic": "ENT final mock and error-notebook review",
+          "isTestDay": false,
+          "testKind": "DAILY_STUDY",
+          "plannedMcqs": 60,
+          "subtopics": [
+            "Take a timed 60-question ENT mock",
+            "Analyse every error",
+            "Revise the complete ENT error notebook and make a carry-forward list"
+          ]
+        },
+        {
+          "dateIso": "2027-04-30",
+          "dateLabel": "30 Apr 2027",
+          "dayOfWeek": "Friday",
+          "subject": "Revision + test",
+          "mainTopic": "Final combined test (150 MCQs across ENT, Ophthalmology, PSM and FMT); carry-forward list",
+          "isTestDay": true,
+          "testKind": "FINAL",
+          "plannedMcqs": 150,
+          "subtopics": [
+            "Take the final combined test: 150 MCQs covering ENT, Ophthalmology, PSM and FMT",
+            "Analyse every incorrect or guessed answer and record the correct concept in the error notebook",
+            "Revise the complete error notebook one final time",
+            "Review one-liners and high-yield tables of all four subjects",
+            "Make a carry-forward list of weak areas for the next phase of NEET-PG preparation"
+          ]
+        }
+      ]
+    }
+  ]
+}

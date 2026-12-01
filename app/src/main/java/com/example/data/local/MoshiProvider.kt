@@ -1,6 +1,8 @@
 package com.example.data.local
 
 import com.example.model.McqQuestion
+import com.example.model.StudentProfile
+import com.example.model.StudySchedule
 import com.example.model.SyncPayload
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
@@ -28,4 +30,6 @@ object MoshiProvider {
     )
 
     val syncPayloadAdapter = moshi.adapter(SyncPayload::class.java)
+    val studentProfileAdapter = moshi.adapter(StudentProfile::class.java)
+    val studyScheduleAdapter = moshi.adapter(StudySchedule::class.java)
 }

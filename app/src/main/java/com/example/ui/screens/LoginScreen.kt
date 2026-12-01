@@ -186,7 +186,7 @@ fun LoginScreen(
                     role = UserRole.STUDENT,
                     title = "Student Portal",
                     subtitle = "Take CBT tests",
-                    pinLabel = "PIN 0000",
+                    pinLabel = "Student PIN",
                     icon = Icons.Filled.School,
                     modifier = Modifier.weight(1f)
                 )

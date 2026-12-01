@@ -3,7 +3,9 @@ package com.example.data.local
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.example.model.McqTest
+import com.example.model.ResultVisibility
 import com.example.model.TestAttempt
+import com.example.model.TestCategory
 
 @Entity(tableName = "tests")
 data class TestEntity(
@@ -13,12 +15,20 @@ data class TestEntity(
     val durationMinutes: Int,
     val isAssigned: Boolean,
     val createdAt: Long,
-    val questionsJson: String
+    val questionsJson: String,
+    val resultVisibility: String = ResultVisibility.HIDDEN.name,
+    val testCategory: String = TestCategory.WEEKEND.name,
+    val scheduledDate: String = "",
+    val syllabusNotes: String = ""
 ) {
     fun toDomain(): McqTest {
         val parsedQuestions = runCatching {
             MoshiProvider.questionListAdapter.fromJson(questionsJson)
         }.getOrNull().orEmpty()
+        val vis = runCatching { ResultVisibility.valueOf(resultVisibility) }
+            .getOrDefault(ResultVisibility.HIDDEN)
+        val cat = runCatching { TestCategory.valueOf(testCategory) }
+            .getOrDefault(TestCategory.WEEKEND)
         return McqTest(
             id = id,
             title = title,
@@ -26,7 +36,11 @@ data class TestEntity(
             durationMinutes = durationMinutes,
             isAssigned = isAssigned,
             createdAt = createdAt,
-            questions = parsedQuestions
+            questions = parsedQuestions,
+            resultVisibility = vis,
+            testCategory = cat,
+            scheduledDate = scheduledDate,
+            syllabusNotes = syllabusNotes
         )
     }
 
@@ -38,7 +52,11 @@ data class TestEntity(
             durationMinutes = test.durationMinutes,
             isAssigned = test.isAssigned,
             createdAt = test.createdAt,
-            questionsJson = MoshiProvider.questionListAdapter.toJson(test.questions)
+            questionsJson = MoshiProvider.questionListAdapter.toJson(test.questions),
+            resultVisibility = test.resultVisibility.name,
+            testCategory = test.testCategory.name,
+            scheduledDate = test.scheduledDate,
+            syllabusNotes = test.syllabusNotes
         )
     }
 }
@@ -59,7 +77,14 @@ data class AttemptEntity(
     val maxScore: Int,
     val answersJson: String,
     val markedJson: String,
-    val questionsSnapshotJson: String
+    val questionsSnapshotJson: String,
+    val resultVisibility: String = ResultVisibility.HIDDEN.name,
+    val studentId: String = "",
+    val studentName: String = "",
+    val studentSection: String = "",
+    val studentState: String = "",
+    val studentRollNumber: String = "",
+    val studentPhotoBase64: String = ""
 ) {
     fun toDomain(): TestAttempt {
         val answers = runCatching {
@@ -71,6 +96,8 @@ data class AttemptEntity(
         val snapshot = runCatching {
             MoshiProvider.questionListAdapter.fromJson(questionsSnapshotJson)
         }.getOrNull().orEmpty()
+        val vis = runCatching { ResultVisibility.valueOf(resultVisibility) }
+            .getOrDefault(ResultVisibility.HIDDEN)
 
         return TestAttempt(
             id = id,
@@ -87,7 +114,14 @@ data class AttemptEntity(
             maxScore = maxScore,
             answers = answers,
             markedForReview = marked,
-            questionsSnapshot = snapshot
+            questionsSnapshot = snapshot,
+            resultVisibility = vis,
+            studentId = studentId,
+            studentName = studentName,
+            studentSection = studentSection,
+            studentState = studentState,
+            studentRollNumber = studentRollNumber,
+            studentPhotoBase64 = studentPhotoBase64
         )
     }
 
@@ -107,7 +141,14 @@ data class AttemptEntity(
             maxScore = attempt.maxScore,
             answersJson = MoshiProvider.answersMapAdapter.toJson(attempt.answers),
             markedJson = MoshiProvider.stringListAdapter.toJson(attempt.markedForReview),
-            questionsSnapshotJson = MoshiProvider.questionListAdapter.toJson(attempt.questionsSnapshot)
+            questionsSnapshotJson = MoshiProvider.questionListAdapter.toJson(attempt.questionsSnapshot),
+            resultVisibility = attempt.resultVisibility.name,
+            studentId = attempt.studentId,
+            studentName = attempt.studentName,
+            studentSection = attempt.studentSection,
+            studentState = attempt.studentState,
+            studentRollNumber = attempt.studentRollNumber,
+            studentPhotoBase64 = attempt.studentPhotoBase64
         )
     }
 }

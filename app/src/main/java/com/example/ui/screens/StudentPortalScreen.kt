@@ -24,13 +24,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.Assignment
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.outlined.Assignment
+import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -49,6 +52,8 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -60,12 +65,19 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.model.McqTest
+import com.example.model.ResultVisibility
+import com.example.model.StudentProfile
+import com.example.model.StudySchedule
 import com.example.model.SyncConfig
 import com.example.model.TestAttempt
 import com.example.ui.components.MonoMetricText
+import com.example.ui.components.StudentAvatar
+import com.example.ui.components.StudentIdentityCard
+import com.example.ui.components.StudentProfileDialog
 import com.example.ui.components.SubjectChip
 import com.example.ui.components.SyncStatusPill
 import com.example.ui.components.formatDurationReadable
@@ -81,12 +93,26 @@ fun StudentPortalScreen(
     assignedTests: List<McqTest>,
     attempts: List<TestAttempt>,
     syncConfig: SyncConfig,
+    studentProfile: StudentProfile,
+    studySchedule: StudySchedule,
+    completedChecklistKeys: Set<String>,
+    onSaveStudentProfile: (StudentProfile) -> Unit,
+    onToggleChecklistItem: (String) -> Unit,
     onStartExam: (McqTest) -> Unit,
-    onOpenAttemptBreakdown: (String) -> Unit,
+    onOpenAttemptBreakdown: (attemptId: String, focusWrong: Boolean) -> Unit,
     onOpenSyncModal: () -> Unit,
     onLogout: () -> Unit
 ) {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
+    var showProfileDialog by remember { mutableStateOf(false) }
+
+    val personalAttempts = remember(attempts, studentProfile.studentId) {
+        if (studentProfile.studentId.isBlank()) {
+            attempts
+        } else {
+            attempts.filter { it.studentId.isBlank() || it.studentId == studentProfile.studentId }
+        }
+    }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useRail = maxWidth >= 680.dp
@@ -96,16 +122,42 @@ fun StudentPortalScreen(
             topBar = {
                 TopAppBar(
                     title = {
-                        Column {
-                            Text(
-                                text = "Student Portal",
-                                style = MaterialTheme.typography.titleLarge
-                            )
-                            Text(
-                                text = "NEET-PG CBT Practice",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            IconButton(
+                                onClick = { showProfileDialog = true },
+                                modifier = Modifier.size(44.dp)
+                            ) {
+                                StudentAvatar(
+                                    name = studentProfile.name,
+                                    photoBase64 = studentProfile.photoBase64,
+                                    size = 36.dp
+                                )
+                            }
+                            Column {
+                                Text(
+                                    text = studentProfile.name.ifBlank { "Student Portal" },
+                                    style = MaterialTheme.typography.titleMedium,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = if (studentProfile.section.isNotBlank() || studentProfile.state.isNotBlank()) {
+                                        listOfNotNull(
+                                            studentProfile.section.takeIf { it.isNotBlank() },
+                                            studentProfile.state.takeIf { it.isNotBlank() }
+                                        ).joinToString(" • ")
+                                    } else {
+                                        "NEET-PG CBT Practice"
+                                    },
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
@@ -140,7 +192,7 @@ fun StudentPortalScreen(
                                     contentDescription = null
                                 )
                             },
-                            label = { Text("Assigned (${assignedTests.size})") },
+                            label = { Text("Tests", maxLines = 1) },
                             modifier = Modifier.testTag("student_tab_tests")
                         )
                         NavigationBarItem(
@@ -148,11 +200,35 @@ fun StudentPortalScreen(
                             onClick = { selectedTab = 1 },
                             icon = {
                                 Icon(
-                                    imageVector = if (selectedTab == 1) Icons.Filled.History else Icons.Outlined.History,
+                                    imageVector = if (selectedTab == 1) Icons.Filled.CalendarMonth else Icons.Outlined.CalendarMonth,
                                     contentDescription = null
                                 )
                             },
-                            label = { Text("My Results (${attempts.size})") },
+                            label = { Text("Schedule", maxLines = 1) },
+                            modifier = Modifier.testTag("student_tab_schedule")
+                        )
+                        NavigationBarItem(
+                            selected = selectedTab == 2,
+                            onClick = { selectedTab = 2 },
+                            icon = {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.TrendingUp,
+                                    contentDescription = null
+                                )
+                            },
+                            label = { Text("Progress", maxLines = 1) },
+                            modifier = Modifier.testTag("student_tab_progress")
+                        )
+                        NavigationBarItem(
+                            selected = selectedTab == 3,
+                            onClick = { selectedTab = 3 },
+                            icon = {
+                                Icon(
+                                    imageVector = if (selectedTab == 3) Icons.Filled.History else Icons.Outlined.History,
+                                    contentDescription = null
+                                )
+                            },
+                            label = { Text("Results", maxLines = 1) },
                             modifier = Modifier.testTag("student_tab_results")
                         )
                     }
@@ -171,11 +247,23 @@ fun StudentPortalScreen(
                             selected = selectedTab == 0,
                             onClick = { selectedTab = 0 },
                             icon = { Icon(Icons.Filled.Assignment, contentDescription = null) },
-                            label = { Text("Assigned") }
+                            label = { Text("Tests") }
                         )
                         NavigationRailItem(
                             selected = selectedTab == 1,
                             onClick = { selectedTab = 1 },
+                            icon = { Icon(Icons.Filled.CalendarMonth, contentDescription = null) },
+                            label = { Text("Schedule") }
+                        )
+                        NavigationRailItem(
+                            selected = selectedTab == 2,
+                            onClick = { selectedTab = 2 },
+                            icon = { Icon(Icons.AutoMirrored.Filled.TrendingUp, contentDescription = null) },
+                            label = { Text("Progress") }
+                        )
+                        NavigationRailItem(
+                            selected = selectedTab == 3,
+                            onClick = { selectedTab = 3 },
                             icon = { Icon(Icons.Filled.History, contentDescription = null) },
                             label = { Text("Results") }
                         )
@@ -186,21 +274,43 @@ fun StudentPortalScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.TopCenter
                 ) {
-                    if (selectedTab == 0) {
-                        StudentAssignedTestsTab(
+                    when (selectedTab) {
+                        0 -> StudentAssignedTestsTab(
                             assignedTests = assignedTests,
-                            attempts = attempts,
+                            attempts = personalAttempts,
+                            studentProfile = studentProfile,
+                            onEditProfile = { showProfileDialog = true },
                             onStartExam = onStartExam
                         )
-                    } else {
-                        StudentResultsTab(
+                        1 -> StudentScheduleScreen(
+                            schedule = studySchedule,
+                            assignedTests = assignedTests,
+                            completedChecklistKeys = completedChecklistKeys,
+                            onToggleChecklistItem = onToggleChecklistItem,
+                            onStartExam = onStartExam
+                        )
+                        2 -> StudentProgressScreen(
                             attempts = attempts,
-                            onOpenAttemptBreakdown = onOpenAttemptBreakdown
+                            studentProfile = studentProfile,
+                            onOpenAttemptBreakdown = onOpenAttemptBreakdown,
+                            onOpenProfileEditor = { showProfileDialog = true }
+                        )
+                        else -> StudentResultsTab(
+                            attempts = personalAttempts,
+                            onOpenAttemptBreakdown = { id -> onOpenAttemptBreakdown(id, false) }
                         )
                     }
                 }
             }
         }
+    }
+
+    if (showProfileDialog) {
+        StudentProfileDialog(
+            profile = studentProfile,
+            onDismiss = { showProfileDialog = false },
+            onSave = onSaveStudentProfile
+        )
     }
 }
 
@@ -208,9 +318,13 @@ fun StudentPortalScreen(
 private fun StudentAssignedTestsTab(
     assignedTests: List<McqTest>,
     attempts: List<TestAttempt>,
+    studentProfile: StudentProfile,
+    onEditProfile: () -> Unit,
     onStartExam: (McqTest) -> Unit
 ) {
-    val bestAttempt = attempts.maxByOrNull { it.score }
+    val bestAttempt = attempts
+        .filter { it.resultVisibility != ResultVisibility.HIDDEN }
+        .maxByOrNull { it.score }
 
     LazyColumn(
         modifier = Modifier
@@ -219,6 +333,13 @@ private fun StudentAssignedTestsTab(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        item {
+            StudentIdentityCard(
+                profile = studentProfile,
+                onEditClick = onEditProfile
+            )
+        }
+
         item {
             Box(
                 modifier = Modifier
@@ -331,23 +452,53 @@ private fun StudentAssignedTestsTab(
                 ) {
                     Column(
                         modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            SubjectChip(text = test.subjectTag)
-                            if (latestAttempt != null) {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                SubjectChip(text = test.subjectTag)
                                 Surface(
                                     shape = RoundedCornerShape(8.dp),
-                                    color = MintContainer
+                                    color = MaterialTheme.colorScheme.tertiaryContainer
                                 ) {
                                     Text(
-                                        text = "Last: ${latestAttempt.score}/${latestAttempt.maxScore}",
+                                        text = test.testCategory.label,
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = OnMintContainer,
+                                        color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                    )
+                                }
+                            }
+                            if (latestAttempt != null) {
+                                val badgeText = if (latestAttempt.resultVisibility == ResultVisibility.HIDDEN) {
+                                    "Submitted • Pending"
+                                } else {
+                                    "Last: ${latestAttempt.score}/${latestAttempt.maxScore}"
+                                }
+                                Surface(
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = if (latestAttempt.resultVisibility == ResultVisibility.HIDDEN) {
+                                        MaterialTheme.colorScheme.surfaceVariant
+                                    } else {
+                                        MintContainer
+                                    }
+                                ) {
+                                    Text(
+                                        text = badgeText,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = if (latestAttempt.resultVisibility == ResultVisibility.HIDDEN) {
+                                            MaterialTheme.colorScheme.onSurfaceVariant
+                                        } else {
+                                            OnMintContainer
+                                        },
                                         fontWeight = FontWeight.SemiBold,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                     )
@@ -359,6 +510,18 @@ private fun StudentAssignedTestsTab(
                             text = test.title,
                             style = MaterialTheme.typography.titleMedium
                         )
+
+                        if (test.scheduledDate.isNotBlank() || test.syllabusNotes.isNotBlank()) {
+                            val metaLine = buildList {
+                                if (test.scheduledDate.isNotBlank()) add("Date: ${test.scheduledDate}")
+                                if (test.syllabusNotes.isNotBlank()) add("Syllabus: ${test.syllabusNotes}")
+                            }.joinToString(" • ")
+                            Text(
+                                text = metaLine,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
 
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -492,44 +655,87 @@ private fun StudentResultsTab(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-                            Surface(
-                                shape = RoundedCornerShape(12.dp),
-                                color = MaterialTheme.colorScheme.primaryContainer
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                    horizontalAlignment = Alignment.End
+                            if (attempt.resultVisibility == ResultVisibility.HIDDEN) {
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = MaterialTheme.colorScheme.surfaceVariant
                                 ) {
-                                    MonoMetricText(
-                                        text = "${attempt.score}/${attempt.maxScore}",
-                                        style = MaterialTheme.typography.titleMedium,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                                    )
-                                    Text(
-                                        text = "${attempt.accuracyPercent}% acc",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                                    )
+                                    Column(
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                        horizontalAlignment = Alignment.End
+                                    ) {
+                                        Text(
+                                            text = "Pending",
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                        Text(
+                                            text = "Admin Hold",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            } else {
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = MaterialTheme.colorScheme.primaryContainer
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                        horizontalAlignment = Alignment.End
+                                    ) {
+                                        MonoMetricText(
+                                            text = "${attempt.score}/${attempt.maxScore}",
+                                            style = MaterialTheme.typography.titleMedium,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                                        )
+                                        Text(
+                                            text = "${attempt.accuracyPercent}% acc",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                                        )
+                                    }
                                 }
                             }
                         }
 
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        if (attempt.resultVisibility == ResultVisibility.HIDDEN) {
                             Text(
-                                text = "Correct: ${attempt.correctCount}",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MintAccent
-                            )
-                            Text(
-                                text = "Wrong: ${attempt.incorrectCount}",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = CrimsonError
-                            )
-                            Text(
-                                text = "Skipped: ${attempt.unattemptedCount}",
+                                text = "${attempt.totalQuestions} Questions • Marks & answer key held by Admin",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    Text(
+                                        text = "Correct: ${attempt.correctCount}",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MintAccent
+                                    )
+                                    Text(
+                                        text = "Wrong: ${attempt.incorrectCount}",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = CrimsonError
+                                    )
+                                    Text(
+                                        text = "Skipped: ${attempt.unattemptedCount}",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Text(
+                                    text = if (attempt.resultVisibility == ResultVisibility.MARKS_ONLY) "Key Held" else "Key Released",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
                         }
                     }
                 }

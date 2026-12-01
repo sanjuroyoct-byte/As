@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -49,8 +50,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.data.AnalyticsUtils
+import com.example.model.ResultVisibility
 import com.example.model.TestAttempt
 import com.example.ui.components.MonoMetricText
+import com.example.ui.components.StudentAvatar
 import com.example.ui.components.SubjectChip
 import com.example.ui.components.formatDurationReadable
 import com.example.ui.components.formatTimestamp
@@ -76,9 +80,21 @@ private enum class BreakdownFilter(val label: String) {
 @Composable
 fun ResultBreakdownScreen(
     attempt: TestAttempt?,
+    allAttempts: List<TestAttempt> = emptyList(),
+    isAdminView: Boolean = false,
+    initialFilterIncorrect: Boolean = false,
     onBack: () -> Unit
 ) {
-    var activeFilter by remember { mutableStateOf(BreakdownFilter.ALL) }
+    var activeFilter by remember(attempt?.id, initialFilterIncorrect) {
+        mutableStateOf(
+            if (initialFilterIncorrect) BreakdownFilter.INCORRECT else BreakdownFilter.ALL
+        )
+    }
+    val showMarks = attempt != null && (isAdminView || attempt.resultVisibility != ResultVisibility.HIDDEN)
+    val showKey = attempt != null && (isAdminView || attempt.resultVisibility == ResultVisibility.FULL_KEY)
+    val rankSummary = remember(attempt, allAttempts) {
+        attempt?.let { AnalyticsUtils.computeRankSummary(it, allAttempts) }
+    }
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -92,7 +108,12 @@ fun ResultBreakdownScreen(
                 title = {
                     Column {
                         Text(
-                            text = "Scorecard & Key",
+                            text = when {
+                                attempt == null -> "Scorecard"
+                                !showMarks -> "Submission Receipt"
+                                !showKey -> "Score Summary"
+                                else -> "Scorecard & Key"
+                            },
                             style = MaterialTheme.typography.titleLarge
                         )
                         if (attempt != null) {
@@ -152,123 +173,264 @@ fun ResultBreakdownScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // Hero Score Summary Card
-                item {
-                    Surface(
-                        shape = RoundedCornerShape(22.dp),
-                        color = Color.Transparent,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("result_score_card")
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .background(
-                                    Brush.linearGradient(
-                                        listOf(Color(0xFF0D5C63), Color(0xFF1E6091))
-                                    )
-                                )
-                                .padding(18.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                if (attempt.studentName.isNotBlank() || attempt.studentSection.isNotBlank() || attempt.studentState.isNotBlank()) {
+                    item {
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                            modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                                modifier = Modifier.padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                Column {
+                                StudentAvatar(
+                                    name = attempt.studentName.ifBlank { "Student" },
+                                    photoBase64 = attempt.studentPhotoBase64,
+                                    size = 44.dp
+                                )
+                                Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "NET NEET-PG SCORE",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = Color.White.copy(alpha = 0.8f)
+                                        text = attempt.studentName.ifBlank { "Official Candidate" },
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold
                                     )
-                                    MonoMetricText(
-                                        text = "${attempt.score} / ${attempt.maxScore}",
-                                        style = MaterialTheme.typography.displaySmall,
-                                        color = Color.White
-                                    )
-                                }
-                                Surface(
-                                    shape = RoundedCornerShape(14.dp),
-                                    color = Color.White.copy(alpha = 0.18f)
-                                ) {
-                                    Column(
-                                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                                        horizontalAlignment = Alignment.End
-                                    ) {
-                                        MonoMetricText(
-                                            text = "${attempt.accuracyPercent}%",
-                                            style = MaterialTheme.typography.titleLarge,
-                                            color = Color.White
-                                        )
+                                    val candidateMeta = listOfNotNull(
+                                        attempt.studentSection.takeIf { it.isNotBlank() }?.let { "Sec $it" },
+                                        attempt.studentState.takeIf { it.isNotBlank() },
+                                        attempt.studentRollNumber.takeIf { it.isNotBlank() }?.let { "Roll #$it" }
+                                    ).joinToString(" • ")
+                                    if (candidateMeta.isNotBlank()) {
                                         Text(
-                                            text = "Accuracy",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = Color.White.copy(alpha = 0.85f)
+                                            text = candidateMeta,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
                             }
+                        }
+                    }
+                }
 
-                            Text(
-                                text = "Submitted ${formatTimestamp(attempt.submittedAt)} • Time: ${formatDurationReadable(attempt.timeSpentSeconds)}",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = Color.White.copy(alpha = 0.88f)
+                if (!showMarks) {
+                    item {
+                        Surface(
+                            shape = RoundedCornerShape(22.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("result_pending_card")
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(24.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Lock,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(40.dp)
+                                )
+                                Text(
+                                    text = "Test Submitted Successfully",
+                                    style = MaterialTheme.typography.titleLarge
+                                )
+                                SubjectChip(text = attempt.subjectTag)
+                                Text(
+                                    text = "${attempt.totalQuestions} Questions • Submitted ${formatTimestamp(attempt.submittedAt)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(
+                                    text = "Time taken: ${formatDurationReadable(attempt.timeSpentSeconds)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(
+                                        text = "Your answers are saved. Marks and the answer key are currently held by the Admin and will appear here once released.",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.padding(14.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    // Hero Score Summary Card
+                    item {
+                        Surface(
+                            shape = RoundedCornerShape(22.dp),
+                            color = Color.Transparent,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("result_score_card")
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .background(
+                                        Brush.linearGradient(
+                                            listOf(Color(0xFF0D5C63), Color(0xFF1E6091))
+                                        )
+                                    )
+                                    .padding(18.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column {
+                                        Text(
+                                            text = "NET NEET-PG SCORE",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = Color.White.copy(alpha = 0.8f)
+                                        )
+                                        MonoMetricText(
+                                            text = "${attempt.score} / ${attempt.maxScore}",
+                                            style = MaterialTheme.typography.displaySmall,
+                                            color = Color.White
+                                        )
+                                    }
+                                    Surface(
+                                        shape = RoundedCornerShape(14.dp),
+                                        color = Color.White.copy(alpha = 0.18f)
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                                            horizontalAlignment = Alignment.End
+                                        ) {
+                                            MonoMetricText(
+                                                text = "${attempt.accuracyPercent}%",
+                                                style = MaterialTheme.typography.titleLarge,
+                                                color = Color.White
+                                            )
+                                            Text(
+                                                text = "Accuracy",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = Color.White.copy(alpha = 0.85f)
+                                            )
+                                        }
+                                    }
+                                }
+
+                                Text(
+                                    text = "Submitted ${formatTimestamp(attempt.submittedAt)} • Time: ${formatDurationReadable(attempt.timeSpentSeconds)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = Color.White.copy(alpha = 0.88f)
+                                )
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    BreakdownPill(
+                                        title = "Correct (+4)",
+                                        value = "${attempt.correctCount} (+${attempt.correctCount * 4})",
+                                        bg = Color.White.copy(alpha = 0.16f),
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    BreakdownPill(
+                                        title = "Wrong (-1)",
+                                        value = "${attempt.incorrectCount} (-${attempt.incorrectCount})",
+                                        bg = Color.White.copy(alpha = 0.16f),
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    BreakdownPill(
+                                        title = "Skipped (0)",
+                                        value = "${attempt.unattemptedCount}",
+                                        bg = Color.White.copy(alpha = 0.16f),
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (rankSummary != null) {
+                        item {
+                            StateAndCohortRankCard(
+                                attempt = attempt,
+                                rank = rankSummary,
+                                profileState = attempt.studentState
                             )
+                        }
+                    }
 
+                    if (!showKey) {
+                        item {
+                            Surface(
+                                shape = RoundedCornerShape(16.dp),
+                                color = MaterialTheme.colorScheme.surface,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(20.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.Lock,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Text(
+                                            text = "Answer Key & Explanations Held",
+                                            style = MaterialTheme.typography.titleMedium
+                                        )
+                                    }
+                                    Text(
+                                        text = "Your Admin has released your marks only. Individual questions, right/wrong answers, and clinical explanations are hidden until Admin releases the Full Key.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        // Filter Chips
+                        item {
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState()),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                BreakdownPill(
-                                    title = "Correct (+4)",
-                                    value = "${attempt.correctCount} (+${attempt.correctCount * 4})",
-                                    bg = Color.White.copy(alpha = 0.16f),
-                                    modifier = Modifier.weight(1f)
-                                )
-                                BreakdownPill(
-                                    title = "Wrong (-1)",
-                                    value = "${attempt.incorrectCount} (-${attempt.incorrectCount})",
-                                    bg = Color.White.copy(alpha = 0.16f),
-                                    modifier = Modifier.weight(1f)
-                                )
-                                BreakdownPill(
-                                    title = "Skipped (0)",
-                                    value = "${attempt.unattemptedCount}",
-                                    bg = Color.White.copy(alpha = 0.16f),
-                                    modifier = Modifier.weight(1f)
-                                )
+                                BreakdownFilter.entries.forEach { filter ->
+                                    val count = when (filter) {
+                                        BreakdownFilter.ALL -> attempt.totalQuestions
+                                        BreakdownFilter.CORRECT -> attempt.correctCount
+                                        BreakdownFilter.INCORRECT -> attempt.incorrectCount
+                                        BreakdownFilter.UNATTEMPTED -> attempt.unattemptedCount
+                                        BreakdownFilter.MARKED -> attempt.markedForReview.size
+                                    }
+                                    FilterChip(
+                                        selected = activeFilter == filter,
+                                        onClick = { activeFilter = filter },
+                                        label = { Text("${filter.label} ($count)") }
+                                    )
+                                }
                             }
                         }
-                    }
-                }
 
-                // Filter Chips
-                item {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        BreakdownFilter.entries.forEach { filter ->
-                            val count = when (filter) {
-                                BreakdownFilter.ALL -> attempt.totalQuestions
-                                BreakdownFilter.CORRECT -> attempt.correctCount
-                                BreakdownFilter.INCORRECT -> attempt.incorrectCount
-                                BreakdownFilter.UNATTEMPTED -> attempt.unattemptedCount
-                                BreakdownFilter.MARKED -> attempt.markedForReview.size
-                            }
-                            FilterChip(
-                                selected = activeFilter == filter,
-                                onClick = { activeFilter = filter },
-                                label = { Text("${filter.label} ($count)") }
-                            )
-                        }
-                    }
-                }
-
-                if (indexedQuestions.isEmpty()) {
+                    if (indexedQuestions.isEmpty()) {
                     item {
                         Surface(
                             shape = RoundedCornerShape(16.dp),
@@ -475,6 +637,8 @@ fun ResultBreakdownScreen(
                             }
                         }
                     }
+                    }
+                }
                 }
             }
         }

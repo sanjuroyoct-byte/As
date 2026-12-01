@@ -5,14 +5,20 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.BulkMcqParser
 import com.example.data.MedPrepRepository
+import com.example.data.StudyScheduleRepository
 import com.example.data.local.AppDatabase
 import com.example.data.local.PreferencesManager
 import com.example.model.McqQuestion
 import com.example.model.McqTest
 import com.example.model.ParsedBulkResult
+import com.example.model.ResultVisibility
+import com.example.model.StudentProfile
+import com.example.model.StudySchedule
 import com.example.model.SyncConfig
 import com.example.model.TestAttempt
+import com.example.model.TestCategory
 import com.example.model.UserRole
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,6 +28,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.UUID
 
 data class ActiveExamState(
@@ -73,6 +80,15 @@ class MedPrepViewModel(application: Application) : AndroidViewModel(application)
     val adminPin: StateFlow<String> = repository.adminPinFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DEFAULT_ADMIN_PIN)
 
+    val studentProfile: StateFlow<StudentProfile> = repository.studentProfileFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), StudentProfile())
+
+    val completedChecklistKeys: StateFlow<Set<String>> = repository.completedChecklistKeysFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    private val _studySchedule = MutableStateFlow(StudySchedule())
+    val studySchedule: StateFlow<StudySchedule> = _studySchedule.asStateFlow()
+
     private val _currentRole = MutableStateFlow<UserRole?>(null)
     val currentRole: StateFlow<UserRole?> = _currentRole.asStateFlow()
 
@@ -96,6 +112,11 @@ class MedPrepViewModel(application: Application) : AndroidViewModel(application)
     init {
         viewModelScope.launch {
             repository.ensurePreloadedTestSeeded()
+            repository.ensureStudentId()
+            val loadedSchedule = withContext(Dispatchers.IO) {
+                StudyScheduleRepository.loadFromAssets(getApplication())
+            }
+            _studySchedule.value = loadedSchedule
             val config = syncConfig.value
             if (config.url.isNotBlank() && config.autoSync) {
                 repository.pullFromCloud()
@@ -180,6 +201,20 @@ class MedPrepViewModel(application: Application) : AndroidViewModel(application)
             if (cfg.url.isNotBlank() && cfg.autoSync) {
                 repository.pullFromCloud(cfg.url)
             }
+        }
+    }
+
+    // ==================== STUDENT PROFILE & SCHEDULE ====================
+
+    fun saveStudentProfile(profile: StudentProfile) {
+        viewModelScope.launch {
+            repository.saveStudentProfile(profile)
+        }
+    }
+
+    fun toggleChecklistItem(key: String) {
+        viewModelScope.launch {
+            repository.toggleChecklistKey(key)
         }
     }
 
@@ -293,6 +328,10 @@ class MedPrepViewModel(application: Application) : AndroidViewModel(application)
         subjectTag: String,
         durationMinutes: Int,
         isAssigned: Boolean,
+        resultVisibility: ResultVisibility,
+        testCategory: TestCategory,
+        scheduledDate: String,
+        syllabusNotes: String,
         questions: List<McqQuestion>,
         onSaved: () -> Unit
     ) {
@@ -304,11 +343,28 @@ class MedPrepViewModel(application: Application) : AndroidViewModel(application)
                 durationMinutes = durationMinutes.coerceIn(5, 300),
                 isAssigned = isAssigned,
                 createdAt = System.currentTimeMillis(),
-                questions = questions
+                questions = questions,
+                resultVisibility = resultVisibility,
+                testCategory = testCategory,
+                scheduledDate = scheduledDate.trim(),
+                syllabusNotes = syllabusNotes.trim()
             )
             repository.saveTest(test)
             _adminFeedback.value = "Saved \"${test.title}\" (${questions.size} MCQs)"
             onSaved()
+        }
+    }
+
+    fun updateAttemptVisibility(attemptId: String, visibility: ResultVisibility) {
+        viewModelScope.launch {
+            repository.updateAttemptVisibility(attemptId, visibility)
+            _adminFeedback.value = "Student access set to: ${visibility.label}"
+        }
+    }
+
+    fun updateTestVisibility(testId: String, visibility: ResultVisibility) {
+        viewModelScope.launch {
+            repository.updateTestVisibility(testId, visibility)
         }
     }
 
@@ -438,26 +494,33 @@ class MedPrepViewModel(application: Application) : AndroidViewModel(application)
         val timeSpent = (exam.totalDurationSeconds - exam.remainingSeconds).coerceAtLeast(0)
         val attemptId = UUID.randomUUID().toString()
 
-        val attempt = TestAttempt(
-            id = attemptId,
-            testId = exam.test.id,
-            testTitle = exam.test.title,
-            subjectTag = exam.test.subjectTag,
-            submittedAt = System.currentTimeMillis(),
-            timeSpentSeconds = timeSpent,
-            totalQuestions = exam.test.questions.size,
-            correctCount = correct,
-            incorrectCount = incorrect,
-            unattemptedCount = unattempted,
-            score = score,
-            maxScore = maxScore,
-            answers = exam.selectedAnswers,
-            markedForReview = exam.markedForReview.toList(),
-            questionsSnapshot = exam.test.questions
-        )
-
         _activeExam.value = null
         viewModelScope.launch {
+            val profile = repository.ensureStudentId()
+            val attempt = TestAttempt(
+                id = attemptId,
+                testId = exam.test.id,
+                testTitle = exam.test.title,
+                subjectTag = exam.test.subjectTag,
+                submittedAt = System.currentTimeMillis(),
+                timeSpentSeconds = timeSpent,
+                totalQuestions = exam.test.questions.size,
+                correctCount = correct,
+                incorrectCount = incorrect,
+                unattemptedCount = unattempted,
+                score = score,
+                maxScore = maxScore,
+                answers = exam.selectedAnswers,
+                markedForReview = exam.markedForReview.toList(),
+                questionsSnapshot = exam.test.questions,
+                resultVisibility = exam.test.resultVisibility,
+                studentId = profile.studentId,
+                studentName = profile.name,
+                studentSection = profile.section,
+                studentState = profile.state,
+                studentRollNumber = profile.rollNumber,
+                studentPhotoBase64 = profile.photoBase64
+            )
             repository.submitAttempt(attempt)
             onSubmitted(attemptId)
         }

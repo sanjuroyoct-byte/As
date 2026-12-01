@@ -23,6 +23,9 @@ interface TestDao {
     @Query("UPDATE tests SET isAssigned = :assigned WHERE id = :testId")
     suspend fun updateAssigned(testId: String, assigned: Boolean)
 
+    @Query("UPDATE tests SET resultVisibility = :visibility WHERE id = :testId")
+    suspend fun updateTestVisibility(testId: String, visibility: String)
+
     @Query("DELETE FROM tests WHERE id = :testId")
     suspend fun deleteTestById(testId: String)
 }
@@ -40,6 +43,9 @@ interface AttemptDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAttempts(attempts: List<AttemptEntity>)
+
+    @Query("UPDATE attempts SET resultVisibility = :visibility WHERE id = :attemptId")
+    suspend fun updateAttemptVisibility(attemptId: String, visibility: String)
 
     @Query("DELETE FROM attempts WHERE id = :attemptId")
     suspend fun deleteAttemptById(attemptId: String)

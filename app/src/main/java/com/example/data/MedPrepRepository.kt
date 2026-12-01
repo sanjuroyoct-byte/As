@@ -7,6 +7,8 @@ import com.example.data.local.TestDao
 import com.example.data.local.TestEntity
 import com.example.data.sync.FirebaseRtdbSyncClient
 import com.example.model.McqTest
+import com.example.model.ResultVisibility
+import com.example.model.StudentProfile
 import com.example.model.SyncConfig
 import com.example.model.SyncPayload
 import com.example.model.TestAttempt
@@ -29,13 +31,21 @@ class MedPrepRepository(
 
     val syncConfigFlow: Flow<SyncConfig> = prefs.syncConfigFlow
     val adminPinFlow: Flow<String> = prefs.adminPinFlow
+    val studentProfileFlow: Flow<StudentProfile> = prefs.studentProfileFlow
+    val completedChecklistKeysFlow: Flow<Set<String>> = prefs.completedChecklistKeysFlow
+
+    suspend fun ensureStudentId(): StudentProfile = prefs.getOrCreateStudentProfile()
+
+    suspend fun saveStudentProfile(profile: StudentProfile) = prefs.saveStudentProfile(profile)
+
+    suspend fun toggleChecklistKey(key: String) = prefs.toggleChecklistKey(key)
 
     suspend fun updateAdminPin(newPin: String): Result<Unit> = runCatching {
         require(newPin.length == 4 && newPin.all { it.isDigit() } && newPin != "0000") {
             "Admin PIN must be 4 digits and cannot match Student PIN (0000)."
         }
         prefs.setAdminPin(newPin)
-        maybeAutoPush()
+        syncMutation { prefs.setAdminPin(newPin) }
     }
 
     suspend fun ensurePreloadedTestSeeded() {
@@ -48,18 +58,24 @@ class MedPrepRepository(
     suspend fun restorePreloadedWeek4(): Result<Unit> = runCatching {
         prefs.removeDeletedTestId(PreloadedData.week4Test.id)
         testDao.upsertTest(TestEntity.fromDomain(PreloadedData.week4Test))
-        maybeAutoPush()
+        syncMutation {
+            prefs.removeDeletedTestId(PreloadedData.week4Test.id)
+            testDao.upsertTest(TestEntity.fromDomain(PreloadedData.week4Test))
+        }
     }
 
     suspend fun saveTest(test: McqTest): Result<Unit> = runCatching {
         prefs.removeDeletedTestId(test.id)
         testDao.upsertTest(TestEntity.fromDomain(test))
-        maybeAutoPush()
+        syncMutation {
+            prefs.removeDeletedTestId(test.id)
+            testDao.upsertTest(TestEntity.fromDomain(test))
+        }
     }
 
     suspend fun toggleAssign(testId: String, assigned: Boolean): Result<Unit> = runCatching {
         testDao.updateAssigned(testId, assigned)
-        maybeAutoPush()
+        syncMutation { testDao.updateAssigned(testId, assigned) }
     }
 
     suspend fun deleteTest(testId: String): Result<Unit> = runCatching {
@@ -70,7 +86,17 @@ class MedPrepRepository(
 
     suspend fun submitAttempt(attempt: TestAttempt): Result<Unit> = runCatching {
         attemptDao.upsertAttempt(AttemptEntity.fromDomain(attempt))
-        maybeAutoPush()
+        syncMutation { attemptDao.upsertAttempt(AttemptEntity.fromDomain(attempt)) }
+    }
+
+    suspend fun updateAttemptVisibility(attemptId: String, visibility: ResultVisibility): Result<Unit> = runCatching {
+        attemptDao.updateAttemptVisibility(attemptId, visibility.name)
+        syncMutation { attemptDao.updateAttemptVisibility(attemptId, visibility.name) }
+    }
+
+    suspend fun updateTestVisibility(testId: String, visibility: ResultVisibility): Result<Unit> = runCatching {
+        testDao.updateTestVisibility(testId, visibility.name)
+        syncMutation { testDao.updateTestVisibility(testId, visibility.name) }
     }
 
     suspend fun saveCloudSyncConfig(url: String, autoSync: Boolean) {
@@ -158,8 +184,18 @@ class MedPrepRepository(
     private suspend fun maybeAutoPush() {
         val config = prefs.getSyncConfig()
         if (config.autoSync && config.url.isNotBlank()) {
-            // Pull & merge first so we don't clobber the other phone's changes, then push
             bidirectionalSync(config.url)
+        }
+    }
+
+    private suspend fun syncMutation(reapplyLocalChange: suspend () -> Unit) {
+        val config = prefs.getSyncConfig()
+        if (config.autoSync && config.url.isNotBlank()) {
+            val pullResult = pullFromCloud(config.url)
+            reapplyLocalChange()
+            if (pullResult.isSuccess) {
+                pushToCloud(config.url)
+            }
         }
     }
 }

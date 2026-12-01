@@ -2,6 +2,7 @@ package com.example.data
 
 import com.example.model.McqQuestion
 import com.example.model.McqTest
+import com.example.model.TestCategory
 
 object PreloadedData {
 
@@ -14,6 +15,9 @@ object PreloadedData {
         durationMinutes = 60,
         isAssigned = true,
         createdAt = 1732924800000L,
+        testCategory = TestCategory.WEEKEND,
+        scheduledDate = "2026-11-22",
+        syllabusNotes = "Weeks 1–4 Cumulative: ENT, Ophthalmology, PSM, Forensic Medicine",
         questions = listOf(
             // ==================== ENT (Q1 - Q13) ====================
             McqQuestion(

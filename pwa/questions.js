@@ -5,6 +5,10 @@ window.MEDPREP_WEEK4_TEST = {
   subjectTag: "ENT • Ophthal • PSM • FMT",
   durationMinutes: 60,
   isAssigned: true,
+  resultVisibility: "HIDDEN",
+  testCategory: "WEEKEND",
+  scheduledDate: "2026-11-22",
+  syllabusNotes: "Weeks 1–4 Cumulative (ENT, Ophthalmology, PSM, FMT)",
   createdAt: 1732924800000,
   questions: [
     // ==================== ENT (Q1 - Q13) ====================
